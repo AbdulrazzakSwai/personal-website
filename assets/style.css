@@ -2763,6 +2763,15 @@ figcaption {
   color: #64748b !important;
 }
 
+.blog-content-card h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
 .blog-content-card h2 {
   font-size: 1.75rem;
   font-weight: 700;
