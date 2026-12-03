@@ -1,5 +1,12 @@
 title: Abdulrazzak Swai
 description: Abdulrazzak Swai's personal website and cybersecurity blog.
+url: "https://www.abdulrazzakswai.me"
+author: "Abdulrazzak Swai"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
 
 collections:
   writeups:

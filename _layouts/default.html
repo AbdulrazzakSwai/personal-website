@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+{% include head.html %}
+<body data-page="{{ page.page_id | default: layout.page_id | default: 'site' }}">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  {% include navbar.html %}
+
+  <main id="main-content">
+    {{ content }}
+  </main>
+
+  {% include footer.html %}
+  {% include command-palette.html %}
+  {% include shell-drawer.html %}
+  {% include site-posts-data.html %}
+
+  <script src="/assets/js/core.js"></script>
+  {% if page.extra_js == 'portfolio' or layout.extra_js == 'portfolio' %}
+  <script src="/assets/js/portfolio.js"></script>
+  {% endif %}
+  {% if page.extra_js == 'blog' or layout.extra_js == 'blog' %}
+  <script src="/assets/js/blog.js"></script>
+  {% endif %}
+  {% if page.extra_js == 'roadmap' or layout.extra_js == 'roadmap' %}
+  <script src="/assets/js/roadmap.js"></script>
+  {% endif %}
+</body>
+</html>

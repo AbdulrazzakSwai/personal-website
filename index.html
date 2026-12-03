@@ -1,397 +1,219 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+---
+layout: default
+title: "Abdulrazzak Swai — Penetration Tester & AI Security"
+page_id: portfolio
+extra_css: portfolio
+extra_js: portfolio
+description: "Junior Penetration Tester at Tatweer MEA focusing on offensive security, LLM/agent exploitation, and AI security tooling."
+---
 
-<head>
-  <script>
-    if (localStorage.getItem('theme') === 'light') {
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
-  </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio | Abdulrazzak Swai</title>
-  <meta name="description"
-    content="Abdulrazzak Swai's personal website. Explore my journey, statistics, projects, certifications, and ways to connect." />
+<div class="monograph-shell">
+  <div class="container">
+    <div class="monograph-layout">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="assets/style.css">
-
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/android-chrome-192x192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon/android-chrome-512x512.png" />
-  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
-  <link rel="icon" href="assets/favicon/favicon.ico" type="image/x-icon" />
-  <link rel="manifest" href="assets/favicon/site.webmanifest" />
-
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f172a" />
-
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()" />
-</head>
-
-<body>
-  <div class="cursor-dot" data-cursor-dot></div>
-  <div class="cursor-outline" data-cursor-outline></div>
-
-  <div class="scroll-progress"></div>
-
-  <canvas id="global-canvas"></canvas>
-  <nav class="navbar fixed-top" id="mainNavbar">
-    <div class="container-fluid">
-      <div class="navbar-brand d-flex align-items-center">
-        <i class="fas fa-terminal me-2"></i>
-        <span>Portfolio</span>
-      </div>
-
-      <div class="navbar-nav-container">
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav">
-            <a class="nav-link active" href="#hero">Home</a>
-            <a class="nav-link" href="#about">About</a>
-            <a class="nav-link" href="#education">Education</a>
-            <a class="nav-link" href="#highlights">Highlights</a>
-            <a class="nav-link" href="#statistics">Statistics</a>
-            <a class="nav-link" href="#projects">Projects</a>
-            <a class="nav-link" href="#credentials">Credentials</a>
-            <a class="nav-link" href="#contact">Contact</a>
-          </ul>
+      <aside class="dossier-rail" aria-label="Chapter index">
+        <div class="dossier-status">
+          <span class="dossier-dot" aria-hidden="true"></span>
+          <span data-cipher>ACTIVE · VAPT</span>
         </div>
-      </div>
 
-      <div class="d-flex align-items-center">
-        <a href="/blog/" class="btn btn-primary me-2 d-none d-sm-inline-flex align-items-center">
-          <i class="fas fa-pen-nib me-2"></i>Blog
-        </a>
-        <a href="/blog/" class="btn btn-primary me-2 d-inline-flex d-sm-none align-items-center"
-          id="mobile-writeups-btn" aria-label="Blog">
-          <i class="fas fa-pen-nib"></i>
-        </a>
-        <button class="btn btn-outline-primary me-2" id="theme-toggle">
-          <i class="fas fa-sun"></i>
-        </button>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-      </div>
-    </div>
-  </nav>
+        <nav class="dossier-nav" aria-label="Monograph chapters">
+          <a href="#hero" class="dossier-nav-link is-active" data-chapter="hero">
+            <span class="dossier-nav-idx">0x01</span>
+            <span>Briefing</span>
+          </a>
+          <a href="#writing" class="dossier-nav-link" data-chapter="writing">
+            <span class="dossier-nav-idx">0x02</span>
+            <span>Writing</span>
+          </a>
+          <a href="#projects" class="dossier-nav-link" data-chapter="projects">
+            <span class="dossier-nav-idx">0x03</span>
+            <span>Work</span>
+          </a>
+          <a href="#education" class="dossier-nav-link" data-chapter="education">
+            <span class="dossier-nav-idx">0x04</span>
+            <span>Background</span>
+          </a>
+          <a href="#credentials" class="dossier-nav-link" data-chapter="credentials">
+            <span class="dossier-nav-idx">0x05</span>
+            <span>Credentials</span>
+          </a>
+          <a href="#contact" class="dossier-nav-link" data-chapter="contact">
+            <span class="dossier-nav-idx">0x06</span>
+            <span>Connect</span>
+          </a>
+        </nav>
 
-  <section id="hero" class="hero-section">
-    <div class="container">
-      <div class="row h-100 align-items-center justify-content-center">
-        <div class="col-12 text-center animate-on-scroll" data-animation="animate-fade-in-up">
-          <h1 class="hero-name display-1 fw-bold">
-            Hello, I'm <span class="text-primary glitch-text" data-text="Abdulrazzak Swai">Abdulrazzak Swai</span>
+        <div class="dossier-location">UAE · VAPT &amp; AI Sec</div>
+      </aside>
+
+      <div class="monograph-stream">
+
+        <section id="hero" class="chapter">
+          <div class="folio-ribbon">
+            <span>ISSUE 2026 // OFFENSIVE &amp; AI SECURITY</span>
+            <span class="folio-ribbon-accent" data-cipher>TATWEER MEA · UAE</span>
+          </div>
+
+          <div class="chapter-kicker">
+            <span data-cipher data-cipher-reveal>0x01 // BRIEFING</span>
+          </div>
+
+          <h1 class="masthead-title">
+            Penetration Tester &amp; <em class="cyber-glitch" data-text="AI Security">AI Security</em> Researcher.
           </h1>
-          <div class="hero-role h3">
-            <span id="typed-text" class="typed-text"></span>
+
+          <div class="hero-typed-line">
+            <span class="mono-prompt" aria-hidden="true">&gt;</span>
+            <span id="hero-typed-role">Penetration Tester</span><span class="cyber-cursor" aria-hidden="true"></span>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section id="about" class="py-5 bg-light-section section-spacing">
-    <div class="container mobile-container">
-      <div class="row">
-        <div class="col-12">
-          <div class="text-center mb-5 animate-on-scroll" data-animation="animate-fade-in-up">
-            <h2 class="display-4 fw-bold mb-3">About Me</h2>
-            <div class="section-line mx-auto mb-3"></div>
-            <p class="lead text-muted">Get to know more about my journey and motivation</p>
+          <div class="bio-comment">/* cat about_me.txt */</div>
+          <div class="masthead-bio" id="hero-bio">
+            <p>Junior Penetration Tester at Tatweer MEA, running the VAPT program as the sole in-house pentester. Focused on offensive security and AI security: web/network pentesting, LLM/agent exploitation, and building AI tooling for real testing workflows.</p>
+            <p>My work sits at the intersection of AI agent orchestration (OpenRouter, local models, Hugging Face) and offensive security.</p>
           </div>
-        </div>
-      </div>
-      <div class="row justify-content-center">
-        <div class="col-lg-10">
-          <div class="terminal-container animate-on-scroll" data-animation="animate-scale-in" data-delay="200">
-            <div class="terminal rounded-3 overflow-hidden">
-              <div class="terminal-header d-flex align-items-center p-3">
-                <div class="terminal-buttons d-flex gap-2">
-                  <span class="terminal-btn close"></span>
-                  <span class="terminal-btn minimize"></span>
-                  <span class="terminal-btn maximize"></span>
-                </div>
-              </div>
-              <div class="terminal-body p-3" id="terminal-body">
-                <div class="terminal-prompt">
-                  <span class="prompt-user">abdulrazzak</span><span class="prompt-at">@</span><span
-                    class="prompt-host">portfolio</span>:<span class="prompt-path">~</span>$ <span
-                    class="prompt-command">cat about_me.txt</span>
-                </div>
-              </div>
-            </div>
+
+          <div class="masthead-actions">
+            <a href="#projects" class="btn btn-primary">Explore Work ↓</a>
+            <a href="/blog/" class="btn btn-secondary">Read Blog →</a>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section id="education" class="py-5 section-spacing">
-    <div class="container mobile-container">
-      <div class="row">
-        <div class="col-12">
-          <div class="text-center mb-5 animate-on-scroll" data-animation="animate-fade-in-up">
-            <h2 class="display-4 fw-bold mb-3">Education</h2>
-            <div class="section-line mx-auto mb-3"></div>
-            <p class="lead text-muted">Review my academic background, degree credentials, and university recognitions</p>
-          </div>
-        </div>
-      </div>
-      <div id="education-container">
-      </div>
-    </div>
-  </section>
+          <div class="proof-strip" id="proof-strip" aria-label="Key metrics"></div>
 
-  <section id="highlights" class="py-5 bg-light-section section-spacing">
-    <div class="container mobile-container">
-      <div class="row">
-        <div class="col-12">
-          <div class="text-center mb-5 animate-on-scroll" data-animation="animate-fade-in-up">
-            <h2 class="display-4 fw-bold mb-3">Highlights</h2>
-            <div class="section-line mx-auto mb-3"></div>
-            <p class="lead text-muted">Explore key milestones and recognitions in my journey</p>
-          </div>
-        </div>
-      </div>
-      <div class="row g-3 g-lg-4 justify-content-center" id="highlights-grid">
-      </div>
-    </div>
-  </section>
+          <details class="telemetry-details" id="full-telemetry-details">
+            <summary class="telemetry-summary">
+              <span class="telemetry-summary-main">
+                <i class="fas fa-chart-bar" style="color:var(--accent);" aria-hidden="true"></i>
+                <span>All operational telemetry (8 metrics)</span>
+              </span>
+              <span class="telemetry-summary-meta">
+                <span class="telemetry-teaser">130 Courses and more</span>
+                <i class="fas fa-chevron-down telemetry-chevron" aria-hidden="true"></i>
+              </span>
+            </summary>
+            <div class="specimen-frame telemetry-drawer" id="full-telemetry-grid"></div>
+          </details>
+        </section>
 
-  <section id="statistics" class="py-5 section-spacing">
-    <div class="container mobile-container">
-      <div class="row">
-        <div class="col-12">
-          <div class="text-center mb-5 animate-on-scroll" data-animation="animate-fade-in-up">
-            <h2 class="display-4 fw-bold mb-3">Statistics</h2>
-            <div class="section-line mx-auto mb-3"></div>
-            <p class="lead text-muted">Examine numbers that showcase my continuous learning journey</p>
-          </div>
-        </div>
-      </div>
-      <div class="row g-3 g-lg-4 justify-content-center" id="statistics-grid">
-      </div>
-    </div>
-  </section>
-
-  <section id="projects" class="py-5 bg-light-section section-spacing">
-    <div class="container mobile-container">
-      <div class="row">
-        <div class="col-12">
-          <div class="text-center mb-5 animate-on-scroll" data-animation="animate-fade-in-up">
-            <h2 class="display-4 fw-bold mb-3">Projects</h2>
-            <div class="section-line mx-auto mb-3"></div>
-            <p class="lead text-muted">View my technical projects and contributions</p>
-          </div>
-        </div>
-      </div>
-      <div class="row g-3 g-lg-4 justify-content-center" id="projects-grid">
-      </div>
-    </div>
-  </section>
-
-  <section id="credentials" class="py-5 section-spacing">
-    <div class="container mobile-container">
-      <div class="row">
-        <div class="col-12">
-          <div class="text-center mb-5 animate-on-scroll" data-animation="animate-fade-in-up">
-            <h2 class="display-4 fw-bold mb-3">Credentials</h2>
-            <div class="section-line mx-auto mb-3"></div>
-            <p class="lead text-muted">Explore my certifications and courses</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="col-12">
-          <ul class="nav nav-pills justify-content-center mb-5 animate-on-scroll" data-animation="animate-fade-in-up"
-            data-delay="200" id="portfolioTabs">
-            <li class="nav-item">
-              <button class="nav-link active me-2" data-tab="certifications">
-                <i class="fas fa-certificate me-2"></i>Certifications
-              </button>
-            </li>
-            <li class="nav-item">
-              <button class="nav-link" data-tab="courses">
-                <i class="fas fa-book me-2"></i>Courses
-              </button>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tab-content">
-        <div class="tab-pane fade show active" id="certifications">
-          <div class="row g-3 g-lg-4 justify-content-center" id="certifications-grid">
-          </div>
-        </div>
-
-        <div class="tab-pane fade" id="courses">
-          <div class="row g-3 g-lg-4 justify-content-center" id="courses-grid">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="py-5 bg-light-section section-spacing">
-    <div class="container mobile-container">
-      <div class="row">
-        <div class="col-12">
-          <div class="text-center mb-5 animate-on-scroll" data-animation="animate-fade-in-up">
-            <h2 class="display-4 fw-bold mb-3">Get In Touch</h2>
-            <div class="section-line mx-auto mb-3"></div>
-            <p class="lead text-muted">Connect with me and discover more about my journey</p>
-          </div>
-        </div>
-      </div>
-      <div class="row g-3 g-lg-4 justify-content-center" id="contact-grid">
-        <div class="col-lg-3 col-6">
-          <a href="https://linkedin.com/in/abdulrazzakswai" target="_blank" rel="noopener noreferrer"
-            class="contact-card d-block h-100 text-decoration-none animate-on-scroll"
-            data-animation="animate-fade-in-up" data-animation-mobile="animate-fade-in-up">
-            <div class="card h-100 text-center p-4">
-              <div class="contact-icon mb-3">
-                <i class="fab fa-linkedin-in fa-3x text-primary"></i>
-              </div>
-              <h5 class="card-title">LinkedIn</h5>
-              <p class="card-text text-muted">Contact me and discover more about my professional and educational journey
-              </p>
-            </div>
-          </a>
-        </div>
-
-        <div class="col-lg-3 col-6">
-          <a href="https://github.com/AbdulrazzakSwai" target="_blank" rel="noopener noreferrer"
-            class="contact-card d-block h-100 text-decoration-none animate-on-scroll"
-            data-animation="animate-fade-in-up" data-animation-mobile="animate-fade-in-up" data-delay="75">
-            <div class="card h-100 text-center p-4">
-              <div class="contact-icon mb-3">
-                <i class="fab fa-github fa-3x text-primary"></i>
-              </div>
-              <h5 class="card-title">GitHub</h5>
-              <p class="card-text text-muted">Explore my code repositories and open source projects</p>
-            </div>
-          </a>
-        </div>
-
-        <div class="col-lg-3 col-6">
-          <a href="https://app.hackthebox.com/public/users/2127139" target="_blank" rel="noopener noreferrer"
-            class="contact-card d-block h-100 text-decoration-none animate-on-scroll"
-            data-animation="animate-fade-in-up" data-animation-mobile="animate-fade-in-up" data-delay="150">
-            <div class="card h-100 text-center p-4">
-              <div class="contact-icon mb-3">
-                <i class="fas fa-cube fa-3x text-primary"></i>
-              </div>
-              <h5 class="card-title">Hack The Box</h5>
-              <p class="card-text text-muted">Check out my rooted machines, sherlocks, challenges, and more</p>
-            </div>
-          </a>
-        </div>
-
-        <div class="col-lg-3 col-6">
-          <a href="https://tryhackme.com/p/AbdulrazzakSwai" target="_blank" rel="noopener noreferrer"
-            class="contact-card d-block h-100 text-decoration-none animate-on-scroll"
-            data-animation="animate-fade-in-up" data-animation-mobile="animate-fade-in-up" data-delay="225">
-            <div class="card h-100 text-center p-4">
-              <div class="contact-icon mb-3">
-                <i class="fas fa-shield-alt fa-3x text-primary"></i>
-              </div>
-              <h5 class="card-title">TryHackMe</h5>
-              <p class="card-text text-muted">See my completed rooms, paths, and earned badges</p>
-            </div>
-          </a>
-        </div>
-
-        <div class="col-lg-3 col-6">
-          <a href="https://cyberdefenders.org/p/AbdulrazzakSwai" target="_blank" rel="noopener noreferrer"
-            class="contact-card d-block h-100 text-decoration-none animate-on-scroll"
-            data-animation="animate-fade-in-up" data-animation-mobile="animate-fade-in-up" data-delay="300">
-            <div class="card h-100 text-center p-4">
-              <div class="contact-icon mb-3">
-                <i class="fas fa-fingerprint fa-3x text-primary"></i>
-              </div>
-              <h5 class="card-title">CyberDefenders</h5>
-              <p class="card-text text-muted">View my investigated labs, forensics challenges, and achievements</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <button id="back-to-top" class="btn btn-primary" aria-label="Back to Top">
-    <i class="fas fa-arrow-up"></i>
-  </button>
-
-  <div class="footer-separator"></div>
-  <footer class="py-4 text-center">
-    <div class="container">
-      <p class="mb-1">&copy; 2026 Abdulrazzak Swai. All rights reserved.</p>
-      <p class="mb-0" id="last-updated"></p>
-    </div>
-  </footer>
-
-  <div class="modal fade certificate-modal" id="certificateModal" tabindex="-1" aria-labelledby="certificateModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-xl">
-      <div class="modal-content certificate-modal-content">
-        <div class="modal-header border-0 pb-0">
-          <div class="d-flex align-items-center">
-            <div class="cert-modal-header-icon me-2">
-              <i class="fas fa-graduation-cap text-primary"></i>
-            </div>
+        <section id="writing" class="chapter">
+          <div class="chapter-head">
             <div>
-              <h5 class="modal-title fw-bold mb-0" id="certificateModalLabel">Bachelor of Science in Cybersecurity</h5>
-              <span class="text-muted small">Al Ain University &bull; Conferred May 2026</span>
+              <div class="chapter-kicker"><span data-cipher data-cipher-reveal>0x02 // WRITING</span></div>
+              <h2 class="chapter-heading">Selected Publications</h2>
+            </div>
+            <a href="/blog/" class="editorial-link">View all {{ site.documents.size }} articles →</a>
+          </div>
+
+          <div class="ledger-list" id="home-publications-list"></div>
+        </section>
+
+        <section id="projects" class="chapter">
+          <div class="chapter-head">
+            <div>
+              <div class="chapter-kicker"><span data-cipher data-cipher-reveal>0x03 // WORK</span></div>
+              <h2 class="chapter-heading">Projects &amp; Disclosures</h2>
+              <p class="chapter-lead">Select an entry to expand scope, stack, and links.</p>
+            </div>
+            <a href="https://github.com/AbdulrazzakSwai?tab=repositories" target="_blank" rel="noopener noreferrer" class="editorial-link">GitHub ↗</a>
+          </div>
+
+          <div id="projects-ledger"></div>
+        </section>
+
+        <section id="education" class="chapter">
+          <div class="chapter-head">
+            <div>
+              <div class="chapter-kicker"><span data-cipher data-cipher-reveal>0x04 // BACKGROUND</span></div>
+              <h2 class="chapter-heading">Education &amp; Honors</h2>
             </div>
           </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body p-3 p-md-4 text-center">
-          <div class="certificate-modal-img-container">
-            <img src="/assets/images/education/Bach-Degree-Certificate.png" alt="Bachelor of Science in Cybersecurity - Al Ain University Degree Certificate" class="img-fluid certificate-modal-img rounded-3">
+
+          <div id="education-container"></div>
+          <div id="highlights-list"></div>
+        </section>
+
+        <section id="credentials" class="chapter">
+          <div class="chapter-head">
+            <div>
+              <div class="chapter-kicker"><span data-cipher data-cipher-reveal>0x05 // CREDENTIALS</span></div>
+              <h2 class="chapter-heading">Certifications &amp; Coursework</h2>
+            </div>
+            <div class="cred-summary-inline" id="cred-summary"></div>
           </div>
-          <div class="certificate-modal-caption mt-3 text-start">
-            <p class="text-secondary small mb-0"><i class="fas fa-info-circle text-primary me-1"></i> Official degree certificate for the Bachelor of Science in Cybersecurity from Al Ain University, issued upon successful completion of the program requirements in May 2026.</p>
+
+          <div class="cred-tabs-bar">
+            <div class="cred-tabs" role="tablist" aria-label="Credentials categories">
+              <button type="button" class="cred-tab is-active" id="tab-btn-certs" role="tab" aria-selected="true" aria-controls="panel-certifications">
+                <span>Certifications</span>
+                <span class="mono quiet" id="tab-certs-count">14</span>
+              </button>
+              <button type="button" class="cred-tab" id="tab-btn-courses" role="tab" aria-selected="false" aria-controls="panel-courses">
+                <span>Courses Log</span>
+                <span class="mono quiet" id="tab-courses-count">130</span>
+              </button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="cert-filters-toggle" aria-expanded="false" aria-controls="cert-filter-strip">
+              <i class="fas fa-sliders-h" aria-hidden="true"></i> Filter
+            </button>
           </div>
-        </div>
-        <div class="modal-footer border-0 pt-0 justify-content-between flex-wrap gap-2">
-          <div class="d-flex align-items-center text-success small">
-            <i class="fas fa-shield-alt me-1"></i>
-            <span>Verified Degree Certificate &bull; GPA 3.8 / 4.0</span>
+
+          <div id="panel-certifications" role="tabpanel" aria-labelledby="tab-btn-certs">
+            <div class="filter-strip" id="cert-filter-strip" hidden>
+              <input type="search" id="cert-search-input" class="input-control" placeholder="Filter certifications (e.g., CPTS, AI, SOC)..." aria-label="Search certifications" />
+              <select id="cert-domain-select" class="select-control" aria-label="Filter certifications by domain">
+                <option value="all">All Domains</option>
+              </select>
+              <select id="cert-status-select" class="select-control" aria-label="Filter certifications by status">
+                <option value="all">All Statuses</option>
+                <option value="verified">Verified</option>
+                <option value="pending">Exam-Pending</option>
+              </select>
+              <button type="button" id="cert-reset-btn" class="btn btn-ghost btn-sm">Reset</button>
+            </div>
+            <div id="certifications-list"></div>
+            <div class="ledger-footer-actions" id="certifications-footer"></div>
           </div>
-          <div class="d-flex gap-2">
-            <a href="/assets/images/education/Bach-Degree-Certificate.png" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm">
-              <i class="fas fa-external-link-alt me-1"></i> Open Full Image
-            </a>
-            <button type="button" class="btn btn-primary btn-sm" data-bs-dismiss="modal">Close</button>
+
+          <div id="panel-courses" role="tabpanel" aria-labelledby="tab-btn-courses" hidden>
+            <div class="filter-strip">
+              <input type="search" id="course-search-input" class="input-control" placeholder="Search 130 courses (e.g., Splunk, Active Directory, LLM)..." aria-label="Search courses" />
+              <select id="course-domain-select" class="select-control" aria-label="Filter courses by domain">
+                <option value="all">All Domains</option>
+              </select>
+              <select id="course-provider-select" class="select-control" aria-label="Filter courses by provider">
+                <option value="all">All Providers</option>
+              </select>
+              <button type="button" id="course-reset-btn" class="btn btn-ghost btn-sm">Reset</button>
+            </div>
+            <div class="filter-count-line" id="course-filter-status"></div>
+            <div id="courses-container"></div>
+            <div class="ledger-footer-actions" id="courses-pagination"></div>
           </div>
-        </div>
+        </section>
+
+        <section id="contact" class="chapter">
+          <div class="chapter-head" style="margin-bottom:1rem;">
+            <div>
+              <div class="chapter-kicker"><span data-cipher data-cipher-reveal>0x06 // CONNECT</span></div>
+              <h2 class="chapter-heading">Channels</h2>
+            </div>
+          </div>
+
+          <p class="colophon-text">
+            Open to collaborating on offensive security assessments, LLM/agent security research, and engineering challenges.
+          </p>
+
+          <div class="colophon-links">
+            <a href="https://linkedin.com/in/abdulrazzakswai" target="_blank" rel="noopener noreferrer" class="colophon-link"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn ↗</a>
+            <a href="https://github.com/AbdulrazzakSwai" target="_blank" rel="noopener noreferrer" class="colophon-link"><i class="fab fa-github" aria-hidden="true"></i> GitHub ↗</a>
+            <a href="https://app.hackthebox.com/public/users/2127139" target="_blank" rel="noopener noreferrer" class="colophon-link"><i class="fas fa-cube" aria-hidden="true"></i> Hack The Box ↗</a>
+            <a href="https://tryhackme.com/p/AbdulrazzakSwai" target="_blank" rel="noopener noreferrer" class="colophon-link"><i class="fas fa-shield-alt" aria-hidden="true"></i> TryHackMe ↗</a>
+            <a href="https://cyberdefenders.org/p/AbdulrazzakSwai" target="_blank" rel="noopener noreferrer" class="colophon-link"><i class="fas fa-fingerprint" aria-hidden="true"></i> CyberDefenders ↗</a>
+          </div>
+        </section>
+
       </div>
     </div>
   </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-    crossorigin="anonymous"></script>
-  <script src="assets/script.js"></script>
-</body>
-
-</html>
+</div>

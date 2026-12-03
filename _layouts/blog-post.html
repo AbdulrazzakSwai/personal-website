@@ -1,70 +1,141 @@
 ---
 layout: blog-page
 ---
-<article class="blog-post-layout">
-  <section class="blog-hero py-5 section-spacing">
-    <div class="container mobile-container">
-      <div class="row justify-content-center">
-        <div class="col-lg-10 animate-on-scroll" data-animation="animate-fade-in-up">
-          <div class="blog-panel">
-            <div class="blog-kicker"><i class="{{ page.section_icon | default: 'fas fa-book-open' }}"></i> {{ page.section_label | default: 'Blog post' }}</div>
-            <h1 class="display-4 fw-bold mb-3">{{ page.title }}</h1>
-            <div class="blog-meta-row mb-3">
-              <span class="blog-date-chip"><i class="far fa-calendar me-1"></i>{{ page.date | date: "%b %-d, %Y" }}</span>
-              {% if page.platform %}<span class="blog-meta-chip"><i class="fas fa-layer-group me-1"></i>{{ page.platform }}</span>{% endif %}
-              {% if page.type %}<span class="blog-meta-chip"><i class="fas fa-folder-tree me-1"></i>{{ page.type }}</span>{% endif %}
-              {% if page.os %}
-                {% assign os_lower = page.os | downcase %}
-                <span class="blog-meta-chip"><i class="{% if os_lower contains 'window' %}fab fa-windows{% elsif os_lower contains 'linux' %}fab fa-linux{% else %}fas fa-desktop{% endif %} me-1"></i>{{ page.os }}</span>
-              {% endif %}
-              {% if page.difficulty %}
-                {% assign diff_lower = page.difficulty | downcase %}
-                {% assign diff_class = '' %}
-                {% if diff_lower contains 'very-easy' or diff_lower contains 'very easy' %}{% assign diff_class = 'blog-diff-very-easy' %}
-                {% elsif diff_lower contains 'easy' %}{% assign diff_class = 'blog-diff-easy' %}
-                {% elsif diff_lower contains 'medium' %}{% assign diff_class = 'blog-diff-medium' %}
-                {% elsif diff_lower contains 'hard' %}{% assign diff_class = 'blog-diff-hard' %}
-                {% elsif diff_lower contains 'insane' %}{% assign diff_class = 'blog-diff-insane' %}
-                {% endif %}
-                <span class="blog-meta-chip {{ diff_class }}"><i class="fas fa-tachometer-alt me-1"></i>{{ page.difficulty }}</span>
-              {% endif %}
-              {% if page.link %}<a href="{{ page.link }}" target="_blank" rel="noopener noreferrer" class="blog-meta-chip blog-link-chip"><i class="fas fa-external-link-alt me-1"></i>{% if page.blog_section == 'exam-reviews' or page.collection == 'exam_reviews' %}Certification Link{% else %}Lab Link{% endif %}</a>{% endif %}
-            </div>
-            {% if page.summary %}<p class="lead text-muted mb-3">{{ page.summary }}</p>{% endif %}
-            {% if page.tags and page.tags.size > 0 %}
-            <div class="blog-tag-row">
-              {% for tag in page.tags %}
-              <span class="blog-tag-chip">#{{ tag }}</span>
-              {% endfor %}
-            </div>
-            {% endif %}
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+{% assign words = content | number_of_words %}
+{% assign read_mins = words | divided_by: 200 | plus: 1 %}
+{% assign section_slug = page.blog_section | default: page.collection | replace: '_', '-' %}
 
-  <section class="py-5 bg-light-section section-spacing">
-    <div class="container mobile-container">
-      <div class="row g-4 justify-content-center">
-        <div class="col-12 col-lg-4 col-xl-3 order-1 order-lg-2">
-          <aside class="blog-toc-sidebar">
-            <div class="blog-toc-card card">
-              <div class="blog-toc-header">
-                <i class="fas fa-list-ul me-2"></i>Table of Contents
-              </div>
-              <nav id="blog-toc-nav" class="blog-toc-nav"></nav>
-            </div>
-          </aside>
-        </div>
-        <div class="col-12 col-lg-8 col-xl-9 order-2 order-lg-1">
-          <article class="blog-content-card card">
-            <div class="card-body text-start align-items-stretch">
-              {{ content }}
-            </div>
-          </article>
-        </div>
+<article class="article-shell" data-post-url="{{ page.url }}" data-post-category="{{ section_slug }}" data-post-tags="{{ page.tags | join: ',' | escape }}">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Index</a>
+      <span aria-hidden="true">/</span>
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">/</span>
+      <a href="/blog/{{ section_slug }}/">{{ page.section_label | default: 'Archive' }}</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ page.title }}</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="chapter-kicker" style="margin-bottom:0;">
+        <span data-cipher>// {{ page.section_label | default: 'Publication' }}</span>
       </div>
+
+      <h1 class="article-title">{{ page.title }}</h1>
+
+      <div class="post-meta-row">
+        <span class="chip">{{ page.date | date: "%b %-d, %Y" }}</span>
+        <span class="chip">{{ read_mins }} min read</span>
+        {% if page.platform %}<span class="chip chip-accent">{{ page.platform }}</span>{% endif %}
+        {% if page.type %}<span class="chip">{{ page.type }}</span>{% endif %}
+        {% if page.os %}
+          {% assign os_lower = page.os | downcase %}
+          <span class="chip">
+            <i class="{% if os_lower contains 'window' %}fab fa-windows{% elsif os_lower contains 'linux' %}fab fa-linux{% else %}fas fa-desktop{% endif %}" aria-hidden="true"></i>{{ page.os }}
+          </span>
+        {% endif %}
+        {% if page.difficulty %}
+          {% assign diff_lower = page.difficulty | downcase %}
+          {% assign diff_class = '' %}
+          {% if diff_lower contains 'very-easy' or diff_lower contains 'very easy' %}{% assign diff_class = 'diff-very-easy' %}
+          {% elsif diff_lower contains 'easy' %}{% assign diff_class = 'diff-easy' %}
+          {% elsif diff_lower contains 'medium' %}{% assign diff_class = 'diff-medium' %}
+          {% elsif diff_lower contains 'hard' %}{% assign diff_class = 'diff-hard' %}
+          {% elsif diff_lower contains 'insane' %}{% assign diff_class = 'diff-insane' %}
+          {% endif %}
+          <span class="chip {{ diff_class }}">{{ page.difficulty }}</span>
+        {% endif %}
+        {% if page.link %}
+          <a href="{{ page.link }}" target="_blank" rel="noopener noreferrer" class="editorial-link" style="margin-left:0.25rem;">
+            {% if section_slug == 'exam-reviews' %}Certification{% else %}Lab{% endif %} ↗
+          </a>
+        {% endif %}
+      </div>
+
+      {% if page.summary %}
+      <p class="article-summary">{{ page.summary }}</p>
+      {% endif %}
+
+      {% if page.tags and page.tags.size > 0 %}
+      <div class="post-tags-row">
+        {% for tag in page.tags %}
+        <a href="/blog/{{ section_slug }}/?tag={{ tag | uri_escape }}" class="tag-chip">#{{ tag }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </header>
+
+    <details class="mobile-toc-details" id="mobile-toc-details">
+      <summary>
+        <span><i class="fas fa-list-ul" aria-hidden="true"></i> Table of Contents</span>
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+      </summary>
+      <div style="padding:0.75rem 1rem;">
+        <nav id="mobile-toc-nav" class="toc-nav" aria-label="Mobile table of contents"></nav>
+      </div>
+    </details>
+
+    <div class="article-layout">
+      <div class="article-main">
+        <div class="article-prose" id="article-prose">
+          {{ content }}
+        </div>
+
+        {% assign col_docs = site[page.collection] | sort: 'date' | reverse %}
+        {% assign prev_doc = nil %}
+        {% assign next_doc = nil %}
+        {% assign found_current = false %}
+        {% for item in col_docs %}
+          {% if found_current and prev_doc == nil %}
+            {% assign prev_doc = item %}
+          {% endif %}
+          {% if item.url == page.url %}
+            {% assign found_current = true %}
+          {% endif %}
+          {% unless found_current %}
+            {% assign next_doc = item %}
+          {% endunless %}
+        {% endfor %}
+
+        {% if prev_doc or next_doc %}
+        <nav class="post-pager" aria-label="Article navigation">
+          {% if prev_doc %}
+          <a href="{{ prev_doc.url }}" class="pager-card">
+            <span class="pager-label">← Older in {{ page.section_label }}</span>
+            <span class="pager-title">{{ prev_doc.title }}</span>
+          </a>
+          {% else %}
+          <div></div>
+          {% endif %}
+
+          {% if next_doc %}
+          <a href="{{ next_doc.url }}" class="pager-card is-next">
+            <span class="pager-label">Newer in {{ page.section_label }} →</span>
+            <span class="pager-title">{{ next_doc.title }}</span>
+          </a>
+          {% endif %}
+        </nav>
+        {% endif %}
+
+        <section class="related-section" id="related-posts-section" hidden>
+          <div class="chapter-head" style="margin-bottom:1rem;">
+            <div>
+              <div class="chapter-kicker">Related Dispatches</div>
+              <h2 class="chapter-heading" style="font-size:1.35rem;">Continue Reading</h2>
+            </div>
+            <a href="/blog/{{ section_slug }}/" class="editorial-link">All {{ page.section_label }} →</a>
+          </div>
+          <div class="dispatch-ledger" id="related-posts-grid"></div>
+        </section>
+      </div>
+
+      <aside class="toc-sidebar" id="toc-sidebar" aria-label="Table of contents">
+        <div class="toc-card">
+          <div class="toc-header">On This Page</div>
+          <nav id="article-toc-nav" class="toc-nav"></nav>
+        </div>
+      </aside>
     </div>
-  </section>
+  </div>
 </article>

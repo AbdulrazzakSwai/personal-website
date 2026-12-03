@@ -1,0 +1,283 @@
+/* Editorial Cybersecurity Syllabus */
+.roadmap-shell {
+  padding-block: 2.75rem 4.5rem;
+}
+
+.roadmap-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+  gap: 2rem;
+  align-items: center;
+  padding-bottom: 2rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.roadmap-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.95rem, 3.4vw, 2.65rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.14;
+  color: var(--ink);
+  margin-bottom: 0.7rem;
+}
+
+.roadmap-desc {
+  color: var(--ink-secondary);
+  font-size: 0.96rem;
+  line-height: 1.68;
+  max-width: 62ch;
+}
+
+.roadmap-telemetry {
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.roadmap-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.roadmap-progress-track {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+.roadmap-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 220ms ease;
+}
+
+.roadmap-telemetry-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Filter Bar */
+.roadmap-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 2rem;
+}
+
+.roadmap-filter-btn {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink-secondary);
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+}
+
+.roadmap-filter-btn:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.roadmap-filter-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.roadmap-filter-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+/* Syllabus Chapters */
+.roadmap-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.roadmap-level {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.roadmap-level-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.roadmap-level-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.roadmap-level-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.roadmap-level-desc {
+  color: var(--ink-secondary);
+  font-size: 0.94rem;
+  margin-bottom: 1.25rem;
+  max-width: 72ch;
+}
+
+.path-nodes-grid {
+  border-top: 1px solid var(--rule);
+}
+
+.path-node {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 0.85rem 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color var(--transition);
+}
+
+.path-node:hover {
+  background: var(--bg-hover);
+}
+
+.path-node.is-prep {
+  border-left: 2px dashed var(--rule-strong);
+  padding-left: 0.85rem;
+}
+
+.path-node.is-completed {
+  background: var(--bg-subtle);
+}
+
+.path-node-check-label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.path-node-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--bg-surface);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+.path-node-checkbox::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  transform: scale(0);
+  transition: transform 110ms ease-in-out;
+  box-shadow: inset 1em 1em var(--accent-ink);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.path-node-checkbox:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.path-node-checkbox:checked::before {
+  transform: scale(1);
+}
+
+.path-node-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.path-node.is-completed .path-node-title {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+.path-node-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.path-node-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+/* Level 7 Specializations */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.spec-track {
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-track-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.spec-track-head h3 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.spec-track.is-offensive .spec-track-head { color: var(--domain-off); }
+.spec-track.is-defensive .spec-track-head { color: var(--domain-def); }
+.spec-track.is-grc .spec-track-head { color: var(--domain-grc); }
+
+.spec-nodes-list {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 960px) {
+  .roadmap-hero,
+  .spec-grid {
+    grid-template-columns: 1fr;
+  }
+}

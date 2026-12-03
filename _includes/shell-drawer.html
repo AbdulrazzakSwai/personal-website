@@ -1,0 +1,41 @@
+<div class="shell-backdrop" id="shell-modal" role="dialog" aria-modal="true" aria-labelledby="shell-title" hidden>
+  <div class="shell-dialog">
+    <div class="shell-header">
+      <div class="shell-lights" aria-hidden="true">
+        <span class="shell-light red"></span>
+        <span class="shell-light amber"></span>
+        <span class="shell-light green"></span>
+      </div>
+      <span class="shell-title" id="shell-title">abdulrazzak@sec:~ — interactive shell</span>
+      <button type="button" class="shell-close-btn" id="shell-close-btn" aria-label="Close terminal shell">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="shell-output" id="shell-output" aria-live="polite"></div>
+
+    <div class="shell-input-row">
+      <label for="shell-input" class="skip-link">Terminal command input</label>
+      <span class="shell-input-prefix" aria-hidden="true">$</span>
+      <input
+        type="text"
+        id="shell-input"
+        class="shell-input"
+        placeholder="Type 'help', 'whoami', 'stats', 'certs', 'latest'..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+
+    <div class="shell-suggestions" aria-label="Quick terminal commands">
+      <button type="button" class="shell-chip" data-shell-cmd="help">help</button>
+      <button type="button" class="shell-chip" data-shell-cmd="whoami">whoami</button>
+      <button type="button" class="shell-chip" data-shell-cmd="stats">stats</button>
+      <button type="button" class="shell-chip" data-shell-cmd="certs">certs</button>
+      <button type="button" class="shell-chip" data-shell-cmd="projects">projects</button>
+      <button type="button" class="shell-chip" data-shell-cmd="latest">latest</button>
+      <button type="button" class="shell-chip" data-shell-cmd="theme">theme</button>
+      <button type="button" class="shell-chip" data-shell-cmd="clear">clear</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<script id="jekyll-site-posts" type="application/json">
+[
+  {% assign all_docs = site.documents | where_exp: "doc", "doc.title" | sort: "date" | reverse %}
+  {% for doc in all_docs %}
+  {% assign word_count = doc.content | number_of_words %}
+  {% assign read_mins = word_count | divided_by: 200 | plus: 1 %}
+  {
+    "title": {{ doc.title | jsonify }},
+    "slug": {{ doc.slug | jsonify }},
+    "url": {{ doc.url | jsonify }},
+    "file": {{ doc.relative_path | jsonify }},
+    "date": "{{ doc.date | date: '%Y-%m-%d' }}",
+    "category": {{ doc.blog_section | default: doc.collection | replace: '_', '-' | jsonify }},
+    "reading_time": {{ read_mins }},
+    {% if doc.platform %}"platform": {{ doc.platform | jsonify }},{% endif %}
+    {% if doc.type %}"type": {{ doc.type | jsonify }},{% endif %}
+    {% if doc.os %}"os": {{ doc.os | jsonify }},{% endif %}
+    {% if doc.difficulty %}"difficulty": {{ doc.difficulty | jsonify }},{% endif %}
+    {% if doc.link %}"link": {{ doc.link | jsonify }},{% endif %}
+    "excerpt": {{ doc.summary | default: doc.excerpt | strip_html | strip_newlines | truncatewords: 32 | jsonify }},
+    "tags": {{ doc.tags | default: empty | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+]
+</script>

@@ -4,66 +4,45 @@ title: "Blog"
 nav_active: landing
 description: "Cybersecurity writeups, Cyber & AI research, certification reviews, and learning paths from Abdulrazzak Swai."
 ---
-<section class="blog-hero py-5 section-spacing">
-  <div class="container mobile-container">
-    <div class="row align-items-center g-4">
-      <div class="col-lg-7 col-xl-8 animate-on-scroll" data-animation="animate-fade-in-up">
-        <div class="blog-kicker"><i class="fas fa-pen-nib"></i> Cybersecurity blog</div>
-        <h1 class="display-4 fw-bold mb-3">Writeups, Cyber & AI Research, Certification Reviews, and Learning Paths.</h1>
-        <p class="lead text-muted">Detailed security walkthroughs, vulnerability & AI threat research, certification exam breakdowns, and a step-by-step practical cybersecurity learning path.</p>
-        <div class="d-flex flex-wrap gap-2 mt-4">
-          <a href="/blog/writeups/" class="btn btn-primary"><i class="fas fa-layer-group me-2"></i>Writeups</a>
-          <a href="/blog/security-research/" class="btn btn-primary"><i class="fas fa-microscope me-2"></i>Cyber & AI Research</a>
-          <a href="/blog/exam-reviews/" class="btn btn-outline-primary"><i class="fas fa-certificate me-2"></i>Certification Reviews</a>
-          <a href="/blog/ultimate-cybersecurity-path/" class="btn btn-outline-primary"><i
-              class="fas fa-route me-2"></i>Cybersecurity Path</a>
-        </div>
+
+<section class="blog-hero-section">
+  <div class="container">
+    <div class="blog-hero-grid">
+      <div>
+        <div class="chapter-kicker"><span data-cipher>// SECURITY MONOGRAPH &amp; LOGS</span></div>
+        <h1 class="blog-hero-title">Writeups, Cyber &amp; AI Research, and Exam Notes.</h1>
+        <p class="blog-hero-desc">Offensive &amp; defensive lab walkthroughs, vulnerability and LLM threat research, and practical certification blueprints.</p>
       </div>
-      <div class="col-lg-5 col-xl-4 animate-on-scroll" data-animation="animate-fade-in-up" data-delay="100"
-        id="section-top-sidebar">
-        <div class="card blog-hero-sidebar-card w-100 placeholder-glow">
-          <div class="card-body p-4">
-            <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
-              <span class="placeholder col-4"></span>
-              <span class="placeholder col-5"></span>
-            </div>
-            <h3 class="card-title placeholder col-10 mb-2"></h3>
-            <p class="card-text placeholder col-12 mb-3"></p>
-            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
-              <span class="placeholder col-5 py-3"></span>
-              <span class="placeholder col-3 ms-auto"></span>
-            </div>
-          </div>
-        </div>
-      </div>
+
+      <div id="blog-spotlight"></div>
     </div>
   </div>
 </section>
 
-<section class="py-5 bg-light-section section-spacing">
-  <div class="container mobile-container">
-    <div class="text-center mb-5 animate-on-scroll" data-animation="animate-fade-in-up">
-      <h2 class="display-4 fw-bold mb-3">Browse Sections</h2>
-      <div class="section-line mx-auto mb-3"></div>
-      <p class="lead text-muted">Explore curated technical writeups, cyber & AI research notes, certification guides
-        and reviews, and the ultimate cybersecurity learning path</p>
+<section class="blog-band" data-blog-page="landing">
+  <div class="container">
+    <div class="chapter-head" style="margin-bottom:1.15rem;">
+      <div>
+        <div class="chapter-kicker"><span data-cipher>0x01 // DISPATCH INDEX</span></div>
+        <h2 class="chapter-heading">All Publications</h2>
+      </div>
     </div>
 
-    <div class="row justify-content-center g-4" id="category-cards">
-    </div>
-  </div>
-</section>
-
-<section class="py-5 section-spacing">
-  <div class="container mobile-container">
-    <div class="text-center mb-5 animate-on-scroll" data-animation="animate-fade-in-up">
-      <h2 class="display-4 fw-bold mb-3">Recent Publications</h2>
-      <div class="section-line mx-auto mb-3"></div>
-      <p class="lead text-muted">Stay updated with the latest cybersecurity writeups, research discoveries, and
-        certification assessments</p>
+    <div class="blog-filter-pills" id="blog-category-pills" role="group" aria-label="Filter publications by category">
+      <button type="button" class="blog-pill is-active" data-blog-cat="all">All ({{ site.documents.size }})</button>
+      <button type="button" class="blog-pill" data-blog-cat="writeups">Writeups ({{ site.writeups.size }})</button>
+      <button type="button" class="blog-pill" data-blog-cat="security-research">Cyber &amp; AI Research ({{ site.security_research.size }})</button>
+      <button type="button" class="blog-pill" data-blog-cat="exam-reviews">Certification Reviews ({{ site.exam_reviews.size }})</button>
     </div>
 
-    <div class="row justify-content-center g-4" id="recent-posts">
+    <div class="filter-console">
+      <input type="search" id="blog-landing-search" class="input-control filter-console-search" placeholder="Search all {{ site.documents.size }} publications by title, platform, CVE, or tag..." aria-label="Search blog publications" />
     </div>
+    <div class="filter-meta-row">
+      <span id="blog-landing-count"></span>
+    </div>
+
+    <div id="recent-posts"></div>
+    <div class="ledger-footer-actions" id="blog-landing-pagination"></div>
   </div>
 </section>

@@ -1,0 +1,101 @@
+<head>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {% assign meta_title = page.title | default: site.title %}
+  {% assign meta_desc = page.summary | default: page.description | default: site.description | strip_html | strip_newlines %}
+  {% assign canonical_url = site.url | append: page.url | replace: 'index.html', '' %}
+  <title>{% if page.page_id == 'portfolio' %}{{ meta_title }}{% else %}{{ meta_title }} | {{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ meta_desc | escape }}" />
+  <meta name="author" content="{{ site.author | default: 'Abdulrazzak Swai' }}" />
+  <link rel="canonical" href="{{ canonical_url }}" />
+
+  <meta property="og:site_name" content="{{ site.title }}" />
+  <meta property="og:title" content="{{ meta_title | escape }}" />
+  <meta property="og:description" content="{{ meta_desc | escape }}" />
+  <meta property="og:type" content="{% if page.collection %}article{% else %}website{% endif %}" />
+  <meta property="og:url" content="{{ canonical_url }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ meta_title | escape }}" />
+  <meta name="twitter:description" content="{{ meta_desc | escape }}" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  {% if page.extra_css == 'portfolio' or layout.extra_css == 'portfolio' %}
+  <link rel="stylesheet" href="/assets/css/portfolio.css" />
+  {% endif %}
+  {% if page.extra_css == 'blog' or layout.extra_css == 'blog' %}
+  <link rel="stylesheet" href="/assets/css/blog.css" />
+  {% endif %}
+  {% if page.extra_css == 'roadmap' or layout.extra_css == 'roadmap' %}
+  <link rel="stylesheet" href="/assets/css/roadmap.css" />
+  {% endif %}
+
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/android-chrome-192x192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon/android-chrome-512x512.png" />
+  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" />
+  <link rel="icon" href="/assets/favicon/favicon.ico" type="image/x-icon" />
+  <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f2ec" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090b0e" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()" />
+
+  {% if page.page_id == 'portfolio' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abdulrazzak Swai",
+    "url": "{{ site.url }}",
+    "jobTitle": "Penetration Tester & AI Security Specialist",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Al Ain University"
+    },
+    "sameAs": [
+      "https://linkedin.com/in/abdulrazzakswai",
+      "https://github.com/AbdulrazzakSwai",
+      "https://app.hackthebox.com/public/users/2127139",
+      "https://tryhackme.com/p/AbdulrazzakSwai",
+      "https://cyberdefenders.org/p/AbdulrazzakSwai"
+    ]
+  }
+  </script>
+  {% elsif page.collection %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ meta_desc | jsonify }},
+    "datePublished": "{{ page.date | date: '%Y-%m-%d' }}",
+    "author": {
+      "@type": "Person",
+      "name": "Abdulrazzak Swai",
+      "url": "{{ site.url }}"
+    },
+    "url": "{{ canonical_url }}"
+  }
+  </script>
+  {% endif %}
+</head>
