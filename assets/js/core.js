@@ -4,6 +4,28 @@
   const jsonCache = new Map();
   let postsCache = null;
   let lastFocusedEl = null;
+  let mobileDrawerApi = {
+    open: () => {},
+    close: () => {},
+    isOpen: () => false,
+    canOpen: () => false
+  };
+
+  function closeModalWithDrawerRestore({ modal, shouldReturnToDrawer, lastFocus, fallbackSelector }) {
+    modal.hidden = true;
+    if (shouldReturnToDrawer) {
+      mobileDrawerApi.open();
+      const drawerFocusTarget = (lastFocus && lastFocus.closest && lastFocus.closest('#mobile-drawer'))
+        ? lastFocus
+        : document.querySelector(fallbackSelector);
+      drawerFocusTarget?.focus();
+    } else {
+      document.body.style.overflow = '';
+      if (lastFocus && typeof lastFocus.focus === 'function') {
+        lastFocus.focus();
+      }
+    }
+  }
 
   function escapeHtml(value) {
     return String(value == null ? '' : value)
@@ -241,13 +263,20 @@
       if (icon) icon.className = 'fas fa-times';
     }
 
+    mobileDrawerApi = {
+      open: openDrawer,
+      close: closeDrawer,
+      isOpen: () => Boolean(drawer && !drawer.hidden),
+      canOpen: () => Boolean(drawer && toggle && window.getComputedStyle(toggle).display !== 'none')
+    };
+
     if (toggle && drawer) {
       toggle.addEventListener('click', () => {
         if (drawer.hidden) openDrawer();
         else closeDrawer();
       });
 
-      drawer.querySelectorAll('a, [data-open-cmdk], [data-open-shell]').forEach(el => {
+      drawer.querySelectorAll('a').forEach(el => {
         el.addEventListener('click', closeDrawer);
       });
 
@@ -377,6 +406,7 @@
 
     let initialized = false;
     let shellLastFocus = null;
+    let returnToMobileDrawer = false;
     const history = [];
     let historyIdx = -1;
 
@@ -506,8 +536,10 @@
       appendEntry(cmd, [{ text: `Unknown command "${cmd}". Type "help" for options.`, cls: 'is-warn' }]);
     }
 
-    function openShell() {
+    function openShell(options = {}) {
+      returnToMobileDrawer = Boolean(options && options.returnToDrawer);
       shellLastFocus = document.activeElement;
+      if (mobileDrawerApi.isOpen()) mobileDrawerApi.close();
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
       if (!initialized) {
@@ -520,23 +552,36 @@
       inputEl.focus();
     }
 
-    function closeShell() {
+    function closeShell(options = {}) {
       if (modal.hidden) return;
-      modal.hidden = true;
-      document.body.style.overflow = '';
-      if (shellLastFocus && typeof shellLastFocus.focus === 'function') {
-        shellLastFocus.focus();
-      }
+      const { restoreDrawer = true } = options;
+      const shouldReturnToDrawer = restoreDrawer && returnToMobileDrawer && mobileDrawerApi.canOpen();
+      returnToMobileDrawer = false;
+      closeModalWithDrawerRestore({
+        modal,
+        shouldReturnToDrawer,
+        lastFocus: shellLastFocus,
+        fallbackSelector: '#mobile-drawer [data-open-shell]'
+      });
     }
 
     window.SiteCoreOpenShell = openShell;
 
     document.querySelectorAll('[data-open-shell]').forEach(btn => {
-      btn.addEventListener('click', openShell);
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openShell({ returnToDrawer: Boolean(btn.closest('#mobile-drawer')) });
+      });
     });
-    closeBtn?.addEventListener('click', closeShell);
+    closeBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeShell({ restoreDrawer: true });
+    });
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeShell();
+      if (e.target === modal) {
+        e.stopPropagation();
+        closeShell({ restoreDrawer: true });
+      }
     });
 
     inputEl.addEventListener('keydown', (e) => {
@@ -562,7 +607,8 @@
         }
       } else if (e.key === 'Escape') {
         e.preventDefault();
-        closeShell();
+        e.stopPropagation();
+        closeShell({ restoreDrawer: true });
       }
     });
 
@@ -580,7 +626,8 @@
         e.preventDefault();
         openShell();
       } else if (e.key === 'Escape' && !modal.hidden) {
-        closeShell();
+        e.preventDefault();
+        closeShell({ restoreDrawer: true });
       }
     });
   }
@@ -598,6 +645,7 @@
     let activeIdx = 0;
     let indexBuilt = false;
     let cmdkLastFocus = null;
+    let returnToMobileDrawer = false;
 
     const baseItems = [
       { group: 'Navigation', title: 'Index / Monograph Overview', meta: '/', icon: 'fas fa-book-open', url: '/' },
@@ -610,7 +658,7 @@
       { group: 'Navigation', title: 'Cyber & AI Research', meta: '/blog/security-research/', icon: 'fas fa-microscope', url: '/blog/security-research/' },
       { group: 'Navigation', title: 'Certification Reviews', meta: '/blog/exam-reviews/', icon: 'fas fa-award', url: '/blog/exam-reviews/' },
       { group: 'Navigation', title: 'Ultimate Cybersecurity Learning Path', meta: '/blog/ultimate-cybersecurity-path/', icon: 'fas fa-route', url: '/blog/ultimate-cybersecurity-path/' },
-      { group: 'Actions & Tools', title: 'Launch Interactive Cyber Shell (>_)', meta: 'Shortcut: `', icon: 'fas fa-terminal', action: () => window.SiteCoreOpenShell?.() },
+      { group: 'Actions & Tools', title: 'Launch Interactive Cyber Shell (>_)', meta: 'Shortcut: `', icon: 'fas fa-terminal', action: (opts) => window.SiteCoreOpenShell?.(opts) },
       { group: 'Actions & Tools', title: 'Toggle Light / Dark Theme', meta: 'Action', icon: 'fas fa-adjust', action: () => toggleTheme() },
       { group: 'Actions & Tools', title: 'GitHub — AbdulrazzakSwai', meta: 'External', icon: 'fab fa-github', url: 'https://github.com/AbdulrazzakSwai', external: true },
       { group: 'Actions & Tools', title: 'LinkedIn — Abdulrazzak Swai', meta: 'External', icon: 'fab fa-linkedin-in', url: 'https://linkedin.com/in/abdulrazzakswai', external: true },
@@ -722,9 +770,10 @@
 
     function executeItem(item) {
       if (!item) return;
-      closeCmdk();
+      const wasFromDrawer = returnToMobileDrawer;
+      closeCmdk({ restoreDrawer: false });
       if (typeof item.action === 'function') {
-        item.action();
+        item.action({ returnToDrawer: wasFromDrawer });
       } else if (item.external) {
         window.open(item.url, '_blank', 'noopener,noreferrer');
       } else if (item.url) {
@@ -732,33 +781,50 @@
       }
     }
 
-    async function openCmdk() {
+    async function openCmdk(options = {}) {
+      returnToMobileDrawer = Boolean(options && options.returnToDrawer);
       cmdkLastFocus = document.activeElement;
+      if (mobileDrawerApi.isOpen()) mobileDrawerApi.close();
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
       input.value = '';
       activeIdx = 0;
       resultsEl.innerHTML = `<div class="cmdk-empty">Indexing monograph...</div>`;
       await ensureIndex();
-      renderList();
-      input.focus();
-    }
-
-    function closeCmdk() {
-      if (modal.hidden) return;
-      modal.hidden = true;
-      document.body.style.overflow = '';
-      if (cmdkLastFocus && typeof cmdkLastFocus.focus === 'function') {
-        cmdkLastFocus.focus();
+      if (!modal.hidden) {
+        renderList();
+        input.focus();
       }
     }
 
+    function closeCmdk(options = {}) {
+      if (modal.hidden) return;
+      const { restoreDrawer = true } = options;
+      const shouldReturnToDrawer = restoreDrawer && returnToMobileDrawer && mobileDrawerApi.canOpen();
+      returnToMobileDrawer = false;
+      closeModalWithDrawerRestore({
+        modal,
+        shouldReturnToDrawer,
+        lastFocus: cmdkLastFocus,
+        fallbackSelector: '#mobile-drawer [data-open-cmdk]'
+      });
+    }
+
     document.querySelectorAll('#cmdk-open-btn, [data-open-cmdk]').forEach(btn => {
-      btn.addEventListener('click', openCmdk);
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openCmdk({ returnToDrawer: Boolean(btn.closest('#mobile-drawer')) });
+      });
     });
-    closeBtn?.addEventListener('click', closeCmdk);
+    closeBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeCmdk({ restoreDrawer: true });
+    });
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeCmdk();
+      if (e.target === modal) {
+        e.stopPropagation();
+        closeCmdk({ restoreDrawer: true });
+      }
     });
 
     input.addEventListener('input', () => {
@@ -786,7 +852,8 @@
         executeItem(filtered[activeIdx]);
       } else if (e.key === 'Escape') {
         e.preventDefault();
-        closeCmdk();
+        e.stopPropagation();
+        closeCmdk({ restoreDrawer: true });
       }
     });
 
@@ -804,7 +871,8 @@
         e.preventDefault();
         openCmdk();
       } else if (e.key === 'Escape' && !modal.hidden) {
-        closeCmdk();
+        e.preventDefault();
+        closeCmdk({ restoreDrawer: true });
       }
     });
   }
