@@ -4,6 +4,7 @@
   const {
     escapeHtml,
     fetchJson,
+    getStatValue,
     formatDate,
     getDifficultyClass,
     getDomainClass,
@@ -88,10 +89,15 @@
   async function initProofTelemetry() {
     const strip = document.getElementById('proof-strip');
     const drawer = document.getElementById('full-telemetry-grid');
-    if (!strip && !drawer) return;
+    const summaryLabel = document.getElementById('telemetry-summary-label');
+    const teaser = document.getElementById('telemetry-teaser');
+    const articlesLink = document.getElementById('writing-all-articles-link');
+    if (!strip && !drawer && !summaryLabel && !teaser && !articlesLink) return;
 
     try {
       const stats = await fetchJson('/assets/json/statistics.json');
+      if (!Array.isArray(stats)) return;
+
       const headlineLabels = [
         'Rooted Hack The Box Labs',
         'Solved TryHackMe Rooms',
@@ -127,6 +133,26 @@
             <strong class="mono">${escapeHtml(s.value)}</strong>
           </div>
         `).join('');
+      }
+
+      if (summaryLabel && stats.length > 0) {
+        summaryLabel.textContent = `All operational telemetry (${stats.length} metric${stats.length === 1 ? '' : 's'})`;
+      }
+
+      if (teaser) {
+        const teaserKey = teaser.dataset.statLabel || 'Completed Online Courses';
+        const coursesCount = getStatValue(stats, teaserKey);
+        if (coursesCount !== null) {
+          teaser.textContent = `${coursesCount} Course${Number(coursesCount) === 1 ? '' : 's'} and more`;
+        }
+      }
+
+      if (articlesLink) {
+        const articlesKey = articlesLink.dataset.statLabel || 'Published Blog Articles';
+        const articlesCount = getStatValue(stats, articlesKey);
+        if (articlesCount !== null) {
+          articlesLink.textContent = `View all ${articlesCount} article${Number(articlesCount) === 1 ? '' : 's'} →`;
+        }
       }
     } catch (_) {}
   }
@@ -261,18 +287,34 @@
 
   function renderCredentialsSummary() {
     const summaryEl = document.getElementById('cred-summary');
-    if (!summaryEl || !state.certs) return;
-    const earned = state.certs.filter(c => c.finished === true || c.finished === 'true').length;
-    const pending = state.certs.filter(c => c.finished === 'partial').length;
-    summaryEl.innerHTML = `
-      <span class="chip chip-verified">${earned} Verified</span>
-      <span class="chip chip-amber">${pending} Exam-Pending</span>
-    `;
-
     const certCount = document.getElementById('tab-certs-count');
     const courseCount = document.getElementById('tab-courses-count');
-    if (certCount) certCount.textContent = state.certs.length;
-    if (courseCount && state.courses) courseCount.textContent = state.courses.length;
+    const courseSearch = document.getElementById('course-search-input');
+
+    if (Array.isArray(state.certs)) {
+      if (summaryEl) {
+        const earned = state.certs.filter(c => c.finished === true || c.finished === 'true').length;
+        const pending = state.certs.filter(c => c.finished === 'partial').length;
+        summaryEl.innerHTML = `
+          <span class="chip chip-verified">${earned} Verified</span>
+          <span class="chip chip-amber">${pending} Exam-Pending</span>
+        `;
+      }
+      if (certCount) {
+        certCount.textContent = state.certs.length;
+        certCount.hidden = false;
+      }
+    }
+
+    if (Array.isArray(state.courses)) {
+      if (courseCount) {
+        courseCount.textContent = state.courses.length;
+        courseCount.hidden = false;
+      }
+      if (courseSearch && state.courses.length > 0) {
+        courseSearch.placeholder = `Search ${state.courses.length} course${state.courses.length === 1 ? '' : 's'} (e.g., Splunk, Active Directory, LLM)...`;
+      }
+    }
   }
 
   function populateCredentialSelects() {
@@ -539,8 +581,8 @@
     });
 
     const [certs, courses] = await Promise.all([
-      fetchJson('/assets/json/certifications.json').catch(() => []),
-      fetchJson('/assets/json/courses.json').catch(() => [])
+      fetchJson('/assets/json/certifications.json').catch(() => null),
+      fetchJson('/assets/json/courses.json').catch(() => null)
     ]);
 
     state.certs = certs;

@@ -85,10 +85,10 @@ description: "Junior Penetration Tester at Tatweer MEA focusing on offensive sec
             <summary class="telemetry-summary">
               <span class="telemetry-summary-main">
                 <i class="fas fa-chart-bar" style="color:var(--accent);" aria-hidden="true"></i>
-                <span>All operational telemetry (8 metrics)</span>
+                <span id="telemetry-summary-label">All operational telemetry</span>
               </span>
               <span class="telemetry-summary-meta">
-                <span class="telemetry-teaser">130 Courses and more</span>
+                <span class="telemetry-teaser" id="telemetry-teaser" data-stat-label="Completed Online Courses">Courses and more</span>
                 <i class="fas fa-chevron-down telemetry-chevron" aria-hidden="true"></i>
               </span>
             </summary>
@@ -102,7 +102,7 @@ description: "Junior Penetration Tester at Tatweer MEA focusing on offensive sec
               <div class="chapter-kicker"><span data-cipher data-cipher-reveal>0x02 // WRITING</span></div>
               <h2 class="chapter-heading">Selected Publications</h2>
             </div>
-            <a href="/blog/" class="editorial-link">View all {{ site.documents.size }} articles →</a>
+            <a href="/blog/" class="editorial-link" id="writing-all-articles-link" data-stat-label="Published Blog Articles">View all articles →</a>
           </div>
 
           <div class="ledger-list" id="home-publications-list"></div>
@@ -146,11 +146,11 @@ description: "Junior Penetration Tester at Tatweer MEA focusing on offensive sec
             <div class="cred-tabs" role="tablist" aria-label="Credentials categories">
               <button type="button" class="cred-tab is-active" id="tab-btn-certs" role="tab" aria-selected="true" aria-controls="panel-certifications">
                 <span>Certifications</span>
-                <span class="mono quiet" id="tab-certs-count">14</span>
+                <span class="mono quiet" id="tab-certs-count" hidden></span>
               </button>
               <button type="button" class="cred-tab" id="tab-btn-courses" role="tab" aria-selected="false" aria-controls="panel-courses">
                 <span>Courses Log</span>
-                <span class="mono quiet" id="tab-courses-count">130</span>
+                <span class="mono quiet" id="tab-courses-count" hidden></span>
               </button>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" id="cert-filters-toggle" aria-expanded="false" aria-controls="cert-filter-strip">
@@ -177,7 +177,7 @@ description: "Junior Penetration Tester at Tatweer MEA focusing on offensive sec
 
           <div id="panel-courses" role="tabpanel" aria-labelledby="tab-btn-courses" hidden>
             <div class="filter-strip">
-              <input type="search" id="course-search-input" class="input-control" placeholder="Search 130 courses (e.g., Splunk, Active Directory, LLM)..." aria-label="Search courses" />
+              <input type="search" id="course-search-input" class="input-control" placeholder="Search courses (e.g., Splunk, Active Directory, LLM)..." aria-label="Search courses" />
               <select id="course-domain-select" class="select-control" aria-label="Filter courses by domain">
                 <option value="all">All Domains</option>
               </select>

@@ -2,6 +2,7 @@
   'use strict';
 
   const jsonCache = new Map();
+  const jsonPending = new Map();
   let postsCache = null;
   let lastFocusedEl = null;
   let mobileDrawerApi = {
@@ -37,26 +38,47 @@
   }
 
   async function fetchJson(path) {
-    if (jsonCache.has(path)) return jsonCache.get(path);
+    const cacheKey = path.startsWith('/') ? path : '/' + path;
+    if (jsonCache.has(cacheKey)) return jsonCache.get(cacheKey);
+    if (jsonPending.has(cacheKey)) return jsonPending.get(cacheKey);
+
     const filename = path.split('/').pop();
     const candidates = [...new Set([
-      path.startsWith('/') ? path : '/' + path,
+      cacheKey,
       path,
       '/assets/json/' + filename,
       'assets/json/' + filename
     ])];
 
-    for (const url of candidates) {
-      try {
-        const res = await fetch(url);
-        if (res.ok) {
-          const data = await res.json();
-          jsonCache.set(path, data);
-          return data;
-        }
-      } catch (_) {}
+    const request = (async () => {
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) {
+            const data = await res.json();
+            jsonCache.set(cacheKey, data);
+            return data;
+          }
+        } catch (_) {}
+      }
+      throw new Error('Could not load JSON: ' + path);
+    })();
+
+    jsonPending.set(cacheKey, request);
+    try {
+      return await request;
+    } finally {
+      jsonPending.delete(cacheKey);
     }
-    throw new Error('Could not load JSON: ' + path);
+  }
+
+  function getStatValue(stats, label) {
+    if (!Array.isArray(stats) || !label) return null;
+    const entry = stats.find(s => s && s.label === label);
+    if (!entry || entry.value === null || entry.value === undefined || entry.value === '') {
+      return null;
+    }
+    return entry.value;
   }
 
   function formatDate(dateStr) {
@@ -458,15 +480,29 @@
       }
 
       if (lower === 'whoami') {
-        const about = await fetchJson('/assets/json/about.json').catch(() => null);
+        const [about, education, highlights] = await Promise.all([
+          fetchJson('/assets/json/about.json').catch(() => null),
+          fetchJson('/assets/json/education.json').catch(() => null),
+          fetchJson('/assets/json/highlights.json').catch(() => null)
+        ]);
         const firstLine = about && about.text
           ? about.text.split(/<br\s*\/?>|\n/i)[0]
           : 'Junior Penetration Tester at Tatweer MEA | Offensive & AI Security.';
-        appendEntry(cmd, [
-          { text: 'Abdulrazzak Swai — B.Sc. Cybersecurity (3.8 / 4.0)', cls: 'is-accent' },
-          { text: firstLine },
-          { text: 'Top 1% HTB Academy (Grandmaster) · Top 1% TryHackMe · 10-Year UAE Golden Residency', cls: 'is-muted' }
-        ]);
+        const deg = education && education.degree;
+        const headerLine = deg && deg.program
+          ? `Abdulrazzak Swai — ${deg.program}${deg.grade ? ` · GPA ${deg.grade}` : ''}`
+          : 'Abdulrazzak Swai — Offensive & AI Security';
+        const highlightLine = Array.isArray(highlights) && highlights.length
+          ? highlights.slice(0, 3).map(h => h.title).filter(Boolean).join(' · ')
+          : '';
+        const lines = [
+          { text: headerLine, cls: 'is-accent' },
+          { text: firstLine }
+        ];
+        if (highlightLine) {
+          lines.push({ text: highlightLine, cls: 'is-muted' });
+        }
+        appendEntry(cmd, lines);
         return;
       }
 
@@ -643,7 +679,7 @@
     let items = [];
     let filtered = [];
     let activeIdx = 0;
-    let indexBuilt = false;
+    let indexPromise = null;
     let cmdkLastFocus = null;
     let returnToMobileDrawer = false;
 
@@ -652,7 +688,7 @@
       { group: 'Navigation', title: 'Selected Writing', meta: '/#writing', icon: 'fas fa-feather-alt', url: '/#writing' },
       { group: 'Navigation', title: 'Projects & Disclosures', meta: '/#projects', icon: 'fas fa-code-branch', url: '/#projects' },
       { group: 'Navigation', title: 'Education & Honors', meta: '/#education', icon: 'fas fa-graduation-cap', url: '/#education' },
-      { group: 'Navigation', title: 'Certifications & 130 Courses', meta: '/#credentials', icon: 'fas fa-certificate', url: '/#credentials' },
+      { group: 'Navigation', title: 'Certifications & Courses', meta: '/#credentials', icon: 'fas fa-certificate', url: '/#credentials' },
       { group: 'Navigation', title: 'Blog Overview', meta: '/blog/', icon: 'fas fa-pen-nib', url: '/blog/' },
       { group: 'Navigation', title: 'Writeups Explorer (HTB & CyberDefenders)', meta: '/blog/writeups/', icon: 'fas fa-layer-group', url: '/blog/writeups/' },
       { group: 'Navigation', title: 'Cyber & AI Research', meta: '/blog/security-research/', icon: 'fas fa-microscope', url: '/blog/security-research/' },
@@ -667,55 +703,72 @@
       { group: 'Actions & Tools', title: 'CyberDefenders Profile', meta: 'External', icon: 'fas fa-fingerprint', url: 'https://cyberdefenders.org/p/AbdulrazzakSwai', external: true }
     ];
 
-    async function ensureIndex() {
-      if (indexBuilt) return;
-      indexBuilt = true;
-      const list = [...baseItems];
+    function ensureIndex() {
+      if (indexPromise) return indexPromise;
+      indexPromise = (async () => {
+        const [posts, stats, projects, certs] = await Promise.all([
+          getPostsData(),
+          fetchJson('/assets/json/statistics.json').catch(() => null),
+          fetchJson('/assets/json/projects.json').catch(() => []),
+          fetchJson('/assets/json/certifications.json').catch(() => [])
+        ]);
 
-      const posts = await getPostsData();
-      posts.forEach(p => {
-        const icon = p.category === 'security-research'
-          ? 'fas fa-microscope'
-          : (p.category === 'exam-reviews' ? 'fas fa-certificate' : 'fas fa-file-code');
-        list.push({
-          group: 'Publications',
-          title: p.title,
-          meta: [p.platform, p.difficulty, formatDate(p.date)].filter(Boolean).join(' · '),
-          keywords: [p.category, p.platform, p.os, p.difficulty, ...(p.tags || [])].filter(Boolean).join(' '),
-          icon,
-          url: p.url || `/blog/${p.category}/${p.slug}/`
+        const completedCourses = getStatValue(stats, 'Completed Online Courses');
+        const list = baseItems.map(item => {
+          if (item.url === '/#credentials' && completedCourses !== null) {
+            return {
+              ...item,
+              title: `Certifications & ${completedCourses} Course${Number(completedCourses) === 1 ? '' : 's'}`
+            };
+          }
+          return { ...item };
         });
-      });
 
-      try {
-        const projects = await fetchJson('/assets/json/projects.json');
-        projects.forEach(pr => {
-          list.push({
-            group: 'Projects',
-            title: pr.title,
-            meta: (pr.skills || []).slice(0, 2).join(' · '),
-            keywords: (pr.skills || []).join(' '),
-            icon: 'fas fa-code-branch',
-            url: '/#projects'
+        if (Array.isArray(posts)) {
+          posts.forEach(p => {
+            const icon = p.category === 'security-research'
+              ? 'fas fa-microscope'
+              : (p.category === 'exam-reviews' ? 'fas fa-certificate' : 'fas fa-file-code');
+            list.push({
+              group: 'Publications',
+              title: p.title,
+              meta: [p.platform, p.difficulty, formatDate(p.date)].filter(Boolean).join(' · '),
+              keywords: [p.category, p.platform, p.os, p.difficulty, ...(p.tags || [])].filter(Boolean).join(' '),
+              icon,
+              url: p.url || `/blog/${p.category}/${p.slug}/`
+            });
           });
-        });
-      } catch (_) {}
+        }
 
-      try {
-        const certs = await fetchJson('/assets/json/certifications.json');
-        certs.forEach(c => {
-          list.push({
-            group: 'Certifications',
-            title: c.title,
-            meta: c.finished === 'partial' ? 'Exam Pending' : 'Verified',
-            keywords: [c.provider, c.type].filter(Boolean).join(' '),
-            icon: 'fas fa-certificate',
-            url: '/#credentials'
+        if (Array.isArray(projects)) {
+          projects.forEach(pr => {
+            list.push({
+              group: 'Projects',
+              title: pr.title,
+              meta: (pr.skills || []).slice(0, 2).join(' · '),
+              keywords: (pr.skills || []).join(' '),
+              icon: 'fas fa-code-branch',
+              url: '/#projects'
+            });
           });
-        });
-      } catch (_) {}
+        }
 
-      items = list;
+        if (Array.isArray(certs)) {
+          certs.forEach(c => {
+            list.push({
+              group: 'Certifications',
+              title: c.title,
+              meta: c.finished === 'partial' ? 'Exam Pending' : 'Verified',
+              keywords: [c.provider, c.type].filter(Boolean).join(' '),
+              icon: 'fas fa-certificate',
+              url: '/#credentials'
+            });
+          });
+        }
+
+        items = list;
+      })();
+      return indexPromise;
     }
 
     function renderList() {
@@ -891,6 +944,7 @@
   window.SiteCore = {
     escapeHtml,
     fetchJson,
+    getStatValue,
     formatDate,
     getOsIconClass,
     getDifficultyClass,
