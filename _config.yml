@@ -15,9 +15,9 @@ collections:
   exam_reviews:
     output: true
     permalink: /blog/exam-reviews/:slug/
-  security_research:
+  lab_notes:
     output: true
-    permalink: /blog/security-research/:slug/
+    permalink: /blog/lab-notes/:slug/
 
 defaults:
   - scope:
@@ -42,14 +42,14 @@ defaults:
       section_description: Certification and assessment writeups.
   - scope:
       path: ""
-      type: security_research
+      type: lab_notes
     values:
       layout: blog-post
-      nav_active: security_research
-      blog_section: security-research
-      section_label: Cyber & AI Research
-      section_icon: fas fa-microscope
-      section_description: Cyber & AI research notes, deep dives, and analysis.
+      nav_active: lab_notes
+      blog_section: lab-notes
+      section_label: Lab Notes
+      section_icon: fas fa-flask
+      section_description: Dated experiments, failures, and tooling notes from working with AI agents and security labs.
 
 exclude:
   - GemFile
@@ -60,6 +60,7 @@ exclude:
   - README.md
   - readme.md
   - patch.rb
+  - scripts
   - vendor
   - .bundle
   - .jekyll-cache

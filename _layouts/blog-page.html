@@ -7,7 +7,7 @@ page_id: blog
 {% assign active_nav = page.nav_active | default: page.blog_section %}
 {% if page.url contains '/blog/writeups/' %}{% assign active_nav = 'writeups' %}{% endif %}
 {% if page.url contains '/blog/exam-reviews/' %}{% assign active_nav = 'exam_reviews' %}{% endif %}
-{% if page.url contains '/blog/security-research/' %}{% assign active_nav = 'security_research' %}{% endif %}
+{% if page.url contains '/blog/lab-notes/' %}{% assign active_nav = 'lab_notes' %}{% endif %}
 {% if page.url contains '/blog/ultimate-cybersecurity-path' %}{% assign active_nav = 'cybersecurity_path' %}{% endif %}
 
 <div class="blog-subnav" aria-label="Blog sections">
@@ -20,16 +20,16 @@ page_id: blog
       <span>Writeups</span>
       <span class="blog-subnav-count">({{ site.writeups.size }})</span>
     </a>
-    <a href="/blog/security-research/" class="blog-subnav-link {% if active_nav == 'security_research' %}is-active{% endif %}">
-      <span>Cyber &amp; AI Research</span>
-      <span class="blog-subnav-count">({{ site.security_research.size }})</span>
+    <a href="/blog/lab-notes/" class="blog-subnav-link {% if active_nav == 'lab_notes' %}is-active{% endif %}">
+      <span>Lab Notes</span>
+      <span class="blog-subnav-count">({{ site.lab_notes.size }})</span>
     </a>
     <a href="/blog/exam-reviews/" class="blog-subnav-link {% if active_nav == 'exam_reviews' %}is-active{% endif %}">
       <span>Certification Reviews</span>
       <span class="blog-subnav-count">({{ site.exam_reviews.size }})</span>
     </a>
     <a href="/blog/ultimate-cybersecurity-path/" class="blog-subnav-link {% if active_nav == 'cybersecurity_path' %}is-active{% endif %}">
-      <span>Learning Path</span>
+      <span>Cybersecurity Learning Path</span>
     </a>
   </div>
 </div>

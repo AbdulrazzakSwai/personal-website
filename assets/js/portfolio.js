@@ -143,7 +143,7 @@
         const teaserKey = teaser.dataset.statLabel || 'Completed Online Courses';
         const coursesCount = getStatValue(stats, teaserKey);
         if (coursesCount !== null) {
-          teaser.textContent = `${coursesCount} Course${Number(coursesCount) === 1 ? '' : 's'} and more`;
+          teaser.textContent = `${coursesCount} Completed online course${Number(coursesCount) === 1 ? '' : 's'} and more`;
         }
       }
 
@@ -168,8 +168,8 @@
     }
 
     list.innerHTML = top.map(post => {
-      const catLabel = post.category === 'security-research'
-        ? 'Research'
+      const catLabel = post.category === 'lab-notes'
+        ? 'Lab Note'
         : (post.category === 'exam-reviews' ? 'Cert Review' : 'Writeup');
       const url = post.url || `/blog/${post.category}/${post.slug}/`;
       return `

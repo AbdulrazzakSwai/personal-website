@@ -691,7 +691,7 @@
       { group: 'Navigation', title: 'Certifications & Courses', meta: '/#credentials', icon: 'fas fa-certificate', url: '/#credentials' },
       { group: 'Navigation', title: 'Blog Overview', meta: '/blog/', icon: 'fas fa-pen-nib', url: '/blog/' },
       { group: 'Navigation', title: 'Writeups Explorer (HTB & CyberDefenders)', meta: '/blog/writeups/', icon: 'fas fa-layer-group', url: '/blog/writeups/' },
-      { group: 'Navigation', title: 'Cyber & AI Research', meta: '/blog/security-research/', icon: 'fas fa-microscope', url: '/blog/security-research/' },
+      { group: 'Navigation', title: 'Lab Notes', meta: '/blog/lab-notes/', icon: 'fas fa-flask', url: '/blog/lab-notes/' },
       { group: 'Navigation', title: 'Certification Reviews', meta: '/blog/exam-reviews/', icon: 'fas fa-award', url: '/blog/exam-reviews/' },
       { group: 'Navigation', title: 'Ultimate Cybersecurity Learning Path', meta: '/blog/ultimate-cybersecurity-path/', icon: 'fas fa-route', url: '/blog/ultimate-cybersecurity-path/' },
       { group: 'Actions & Tools', title: 'Launch Interactive Cyber Shell (>_)', meta: 'Shortcut: `', icon: 'fas fa-terminal', action: (opts) => window.SiteCoreOpenShell?.(opts) },
@@ -726,8 +726,8 @@
 
         if (Array.isArray(posts)) {
           posts.forEach(p => {
-            const icon = p.category === 'security-research'
-              ? 'fas fa-microscope'
+            const icon = p.category === 'lab-notes'
+              ? 'fas fa-flask'
               : (p.category === 'exam-reviews' ? 'fas fa-certificate' : 'fas fa-file-code');
             list.push({
               group: 'Publications',

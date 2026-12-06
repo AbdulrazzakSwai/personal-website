@@ -13,8 +13,8 @@
   function renderMetaChips(post, opts = {}) {
     const osIcon = getOsIconClass(post.os);
     const diffCls = getDifficultyClass(post.difficulty);
-    const catLabel = post.category === 'security-research'
-      ? 'Cyber & AI Research'
+    const catLabel = post.category === 'lab-notes'
+      ? 'Lab Notes'
       : (post.category === 'exam-reviews' ? 'Cert Review' : 'Writeup');
 
     return [
@@ -23,6 +23,7 @@
       post.reading_time ? `<span class="chip">${post.reading_time}m</span>` : '',
       post.platform ? `<span class="chip">${escapeHtml(post.platform)}</span>` : '',
       post.type && !opts.compact ? `<span class="chip">${escapeHtml(post.type)}</span>` : '',
+      post.note_type ? `<span class="chip">${escapeHtml(post.note_type)}</span>` : '',
       post.os ? `<span class="chip"><i class="${osIcon}" aria-hidden="true"></i> ${escapeHtml(post.os)}</span>` : '',
       post.difficulty ? `<span class="chip ${diffCls}">${escapeHtml(post.difficulty)}</span>` : ''
     ].filter(Boolean).join('');
@@ -34,17 +35,29 @@
     return list.map(t => `<a href="${base}?tag=${encodeURIComponent(t)}" class="tag-chip">#${escapeHtml(t)}</a>`).join('');
   }
 
+  function spotlightLabel(category) {
+    if (category === 'writeups') return 'Writeup';
+    if (category === 'exam-reviews') return 'Certification Review';
+    if (category === 'lab-notes') return 'Lab Note';
+    return 'Publication';
+  }
+
   function renderSpotlight(posts, category) {
     const el = document.getElementById('blog-spotlight');
     if (!el) return;
+    const kicker = `// Latest ${spotlightLabel(category)}`;
     const pool = category ? posts.filter(p => p.category === category) : posts;
     const latest = pool[0];
     if (!latest) {
+      const emptyTitle = category === 'lab-notes' ? 'No lab notes yet' : 'No publications yet';
+      const emptyDesc = category === 'lab-notes'
+        ? 'Dated experiments will appear here.'
+        : 'New technical dispatches will appear here when published.';
       el.innerHTML = `
         <div class="specimen-frame spotlight-card">
-          <div class="chapter-kicker" style="margin-bottom:0;">Featured Specimen</div>
-          <h2 class="spotlight-title">No publications yet</h2>
-          <p class="spotlight-excerpt">New technical dispatches will appear here when published.</p>
+          <div class="chapter-kicker" style="margin-bottom:0;">${escapeHtml(kicker)}</div>
+          <h2 class="spotlight-title">${emptyTitle}</h2>
+          <p class="spotlight-excerpt">${emptyDesc}</p>
         </div>
       `;
       return;
@@ -54,7 +67,7 @@
     el.innerHTML = `
       <article class="specimen-frame spotlight-card">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
-          <span class="chapter-kicker" style="margin-bottom:0;">// Latest Dispatch</span>
+          <span class="chapter-kicker" style="margin-bottom:0;">${escapeHtml(kicker)}</span>
           <span class="mono quiet" style="font-size:0.72rem;">${escapeHtml(formatDate(latest.date))}</span>
         </div>
         <div class="post-meta-row">${renderMetaChips(latest, { showCategory: !category, hideDate: true, compact: true })}</div>
@@ -117,10 +130,10 @@
           badge: `${posts.filter(p => p.category === 'writeups').length} posts`
         },
         {
-          title: 'Cyber & AI Research',
-          desc: 'Vulnerability teardowns, threat intelligence, and AI exploitation research.',
-          url: '/blog/security-research/',
-          badge: `${posts.filter(p => p.category === 'security-research').length} posts`
+          title: 'Lab Notes',
+          desc: 'Short, dated notes on AI agents, browser automation, Linux, and security labs.',
+          url: '/blog/lab-notes/',
+          badge: `${posts.filter(p => p.category === 'lab-notes').length} notes`
         },
         {
           title: 'Certification Reviews',
@@ -293,15 +306,15 @@
     const diffOrder = ['Very Easy', 'Easy', 'Medium', 'Hard', 'Insane'];
     diffs.sort((a, b) => (diffOrder.indexOf(a) === -1 ? 99 : diffOrder.indexOf(a)) - (diffOrder.indexOf(b) === -1 ? 99 : diffOrder.indexOf(b)));
 
-    const tagCounts = new Map();
-    writeups.forEach(p => (p.tags || []).forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
-    const sortedTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const tags = new Set();
+    writeups.forEach(p => (p.tags || []).forEach(t => { if (t) tags.add(t); }));
+    const sortedTags = [...tags].sort((a, b) => a.localeCompare(b));
 
     platforms.forEach(v => platEl?.add(new Option(v, v)));
     types.forEach(v => typeEl?.add(new Option(v, v)));
     oses.forEach(v => osEl?.add(new Option(v, v)));
     diffs.forEach(v => diffEl?.add(new Option(v, v)));
-    sortedTags.forEach(([t, c]) => tagEl?.add(new Option(`#${t} (${c})`, t)));
+    sortedTags.forEach(t => tagEl?.add(new Option(`#${t}`, t)));
 
     if (searchEl) searchEl.value = state.q;
     if (platEl && [...platEl.options].some(o => o.value === state.platform)) platEl.value = state.platform;
@@ -409,33 +422,55 @@
     const resetEl = document.getElementById('archive-reset');
     if (!content) return;
 
+    const isLabNotes = category === 'lab-notes';
+
     const params = new URLSearchParams(window.location.search);
     const state = {
       q: params.get('q') || '',
-      tag: params.get('tag') || 'all'
+      tag: params.get('tag') || 'all',
+      type: params.get('type') || 'all'
     };
 
-    const tagCounts = new Map();
-    items.forEach(p => (p.tags || []).forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
-    [...tagCounts.entries()]
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .forEach(([t, c]) => tagEl?.add(new Option(`#${t} (${c})`, t)));
+    if (isLabNotes) {
+      const noteTypes = [...new Set(items.map(p => p.note_type).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b));
+      noteTypes.forEach(t => tagEl?.add(new Option(t, t)));
+    } else {
+      const tags = new Set();
+      items.forEach(p => (p.tags || []).forEach(t => { if (t) tags.add(t); }));
+      [...tags]
+        .sort((a, b) => a.localeCompare(b))
+        .forEach(t => tagEl?.add(new Option(`#${t}`, t)));
+    }
 
     if (searchEl) searchEl.value = state.q;
-    if (tagEl && [...tagEl.options].some(o => o.value === state.tag)) tagEl.value = state.tag;
+    const storedFilter = isLabNotes ? state.type : state.tag;
+    if (tagEl && [...tagEl.options].some(o => o.value === storedFilter)) tagEl.value = storedFilter;
 
-    function draw() {
+    function syncUrl() {
       const next = new URLSearchParams();
       if (state.q) next.set('q', state.q);
-      if (state.tag !== 'all') next.set('tag', state.tag);
+      if (isLabNotes) {
+        if (state.type !== 'all') next.set('type', state.type);
+      } else if (state.tag !== 'all') {
+        next.set('tag', state.tag);
+      }
       const qs = next.toString();
       window.history.replaceState(null, '', window.location.pathname + (qs ? `?${qs}` : ''));
+    }
+
+    function draw() {
+      syncUrl();
 
       const query = state.q.trim().toLowerCase();
       const filtered = items.filter(p => {
-        if (state.tag !== 'all' && !(p.tags || []).includes(state.tag)) return false;
+        if (isLabNotes) {
+          if (state.type !== 'all' && p.note_type !== state.type) return false;
+        } else if (state.tag !== 'all' && !(p.tags || []).includes(state.tag)) {
+          return false;
+        }
         if (query) {
-          const hay = `${p.title} ${p.excerpt} ${(p.tags || []).join(' ')}`.toLowerCase();
+          const hay = `${p.title} ${p.excerpt} ${p.note_type || ''} ${(p.tags || []).join(' ')}`.toLowerCase();
           if (!hay.includes(query)) return false;
         }
         return true;
@@ -452,10 +487,15 @@
     }
 
     searchEl?.addEventListener('input', (e) => { state.q = e.target.value; draw(); });
-    tagEl?.addEventListener('change', (e) => { state.tag = e.target.value; draw(); });
+    tagEl?.addEventListener('change', (e) => {
+      if (isLabNotes) state.type = e.target.value;
+      else state.tag = e.target.value;
+      draw();
+    });
     resetEl?.addEventListener('click', () => {
       state.q = '';
       state.tag = 'all';
+      state.type = 'all';
       if (searchEl) searchEl.value = '';
       if (tagEl) tagEl.value = 'all';
       draw();
@@ -679,7 +719,7 @@
     if (blogView === 'landing') renderBlogLanding(posts);
     else if (blogView === 'writeups') renderWriteupsExplorer(posts);
     else if (blogView === 'exam-reviews') renderArchive(posts, 'exam-reviews');
-    else if (blogView === 'security-research') renderArchive(posts, 'security-research');
+    else if (blogView === 'lab-notes') renderArchive(posts, 'lab-notes');
 
     const proseEl = document.getElementById('article-prose');
     if (proseEl) {

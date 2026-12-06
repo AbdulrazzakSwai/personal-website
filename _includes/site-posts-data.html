@@ -14,6 +14,7 @@
     "reading_time": {{ read_mins }},
     {% if doc.platform %}"platform": {{ doc.platform | jsonify }},{% endif %}
     {% if doc.type %}"type": {{ doc.type | jsonify }},{% endif %}
+    {% if doc.note_type %}"note_type": {{ doc.note_type | jsonify }},{% endif %}
     {% if doc.os %}"os": {{ doc.os | jsonify }},{% endif %}
     {% if doc.difficulty %}"difficulty": {{ doc.difficulty | jsonify }},{% endif %}
     {% if doc.link %}"link": {{ doc.link | jsonify }},{% endif %}

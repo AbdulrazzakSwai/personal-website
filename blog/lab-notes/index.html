@@ -1,0 +1,38 @@
+---
+layout: blog-page
+title: "Lab Notes"
+nav_active: lab_notes
+description: "Dated notes on AI agents, browser automation, Linux, and security labs."
+---
+
+<section class="blog-hero-section">
+  <div class="container">
+    <div class="blog-hero-grid">
+      <div>
+        <div class="chapter-kicker"><span data-cipher>// LAB NOTES · AI &amp; CYBER</span></div>
+        <h1 class="blog-hero-title">Lab Notes on AI and Cyber Work.</h1>
+        <p class="blog-hero-desc">Short, dated entries on what I tried, what broke, and what I changed.</p>
+      </div>
+
+      <div id="blog-spotlight"></div>
+    </div>
+  </div>
+</section>
+
+<section class="blog-band" data-blog-page="lab-notes">
+  <div class="container">
+    <div class="filter-console">
+      <input type="search" id="archive-search" class="input-control filter-console-search" placeholder="Search lab notes..." aria-label="Search lab notes" />
+      <select id="archive-tag" class="select-control filter-console-select" aria-label="Filter by note type">
+        <option value="all">All Types</option>
+      </select>
+      <button type="button" id="archive-reset" class="btn btn-ghost btn-sm">Reset</button>
+    </div>
+
+    <div class="filter-meta-row">
+      <span id="archive-count"></span>
+    </div>
+
+    <div id="archive-content"></div>
+  </div>
+</section>

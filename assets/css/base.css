@@ -397,6 +397,7 @@ button {
   border-bottom: 1px solid var(--rule-strong);
   padding-bottom: 1px;
   transition: color var(--transition), border-color var(--transition);
+  white-space: nowrap;
 }
 
 .editorial-link:hover {
