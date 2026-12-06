@@ -17,3 +17,4 @@ __pycache__/
 *.log
 scratch/
 Gemfile.lock
+_lab_notes_drafts/
