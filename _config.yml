@@ -1,6 +1,7 @@
 title: Abdulrazzak Swai
 description: Abdulrazzak Swai's personal website and cybersecurity blog.
 url: "https://www.abdulrazzakswai.me"
+future: true
 author: "Abdulrazzak Swai"
 
 markdown: kramdown
