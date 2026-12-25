@@ -7,7 +7,7 @@
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-display: 'Source Serif 4', Georgia, serif;
   --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
@@ -569,10 +569,11 @@ body[data-page="home"] .footer-inner {
 
 .editorial-heading {
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 4.1vw, 3.3rem);
+  font-optical-sizing: auto;
+  font-size: clamp(1.95rem, 3.5vw, 2.85rem);
   font-weight: 400;
   letter-spacing: -0.02em;
-  line-height: 1.05;
+  line-height: 1.1;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -801,12 +802,13 @@ body[data-page="home"] .footer-inner {
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(3.15rem, 6.4vw, 5.45rem);
+  font-optical-sizing: auto;
+  font-size: clamp(2.85rem, 5.1vw, 4.55rem);
   font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 0.96;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
   color: var(--ink);
-  max-width: 11.5ch;
+  max-width: 14.5ch;
   text-wrap: balance;
 }
 
@@ -1192,10 +1194,11 @@ body[data-page="home"] .footer-inner {
 
 .finale-title {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 5.6vw, 4.65rem);
+  font-optical-sizing: auto;
+  font-size: clamp(2.35rem, 4.5vw, 3.9rem);
   font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 0.98;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
   color: var(--ink);
 }
 
@@ -1242,10 +1245,11 @@ body[data-page="home"] .footer-inner {
 
 .page-title {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4.4vw, 3.35rem);
+  font-optical-sizing: auto;
+  font-size: clamp(2rem, 3.8vw, 3rem);
   font-weight: 400;
   letter-spacing: -0.02em;
-  line-height: 1.05;
+  line-height: 1.1;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -1982,7 +1986,7 @@ a.post-row:focus-visible .post-row-title {
   .footer-inner { padding-inline: 1.15rem; }
 
   .hero-title {
-    font-size: clamp(2.55rem, 10.5vw, 3.35rem);
+    font-size: clamp(2.25rem, 8.8vw, 2.95rem);
   }
 
   .proof-figures,
