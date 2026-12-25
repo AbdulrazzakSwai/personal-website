@@ -2,37 +2,20 @@
 layout: blog-page
 title: "Certification Reviews"
 nav_active: exam_reviews
-description: "Certification and assessment writeups with practical takeaways and study notes."
+description: "Certification and assessment reviews with practical preparation notes."
 ---
 
-<section class="blog-hero-section">
-  <div class="container">
-    <div class="blog-hero-grid">
-      <div>
-        <div class="chapter-kicker"><span data-cipher>// ARCHIVE · CERTIFICATION REVIEWS</span></div>
-        <h1 class="blog-hero-title">Certification Notes, Assessment Takeaways, and Study Strategy.</h1>
-        <p class="blog-hero-desc">In-depth evaluations of practical security certifications, lab preparation strategies, exam timeline breakdowns, and reporting workflows.</p>
-      </div>
+<header class="page-head">
+  <h1 class="page-title">Certification Reviews</h1>
+  <p class="page-lead">
+    First-hand exam timelines, preparation workflows, pivoting setups, and reporting strategies from practical security assessments.
+  </p>
+</header>
 
-      <div id="blog-spotlight"></div>
-    </div>
+<section data-blog-list="exam-reviews">
+  <div class="controls-bar">
+    <input type="search" id="reviews-search" class="input-field" placeholder="Search certification reviews..." aria-label="Search certification reviews" />
   </div>
-</section>
-
-<section class="blog-band" data-blog-page="exam-reviews">
-  <div class="container">
-    <div class="filter-console">
-      <input type="search" id="archive-search" class="input-control filter-console-search" placeholder="Search certification reviews..." aria-label="Search certification reviews" />
-      <select id="archive-tag" class="select-control filter-console-select" aria-label="Filter by tag">
-        <option value="all">All Tags</option>
-      </select>
-      <button type="button" id="archive-reset" class="btn btn-ghost btn-sm">Reset</button>
-    </div>
-
-    <div class="filter-meta-row">
-      <span id="archive-count"></span>
-    </div>
-
-    <div id="archive-content"></div>
-  </div>
+  <div class="count-line" id="reviews-count"></div>
+  <div class="row-list" id="reviews-list"></div>
 </section>

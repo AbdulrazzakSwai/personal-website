@@ -1,74 +1,41 @@
 {% assign is_blog = false %}
-{% if page.url contains '/blog' %}
-  {% assign is_blog = true %}
-{% endif %}
-<header class="site-nav" id="site-nav">
-  <div class="container nav-inner">
-    <a href="/" class="brand-mark" aria-label="Abdulrazzak Swai Home">
-      <span class="brand-name">Abdulrazzak Swai</span>
-      <span class="brand-tag" data-cipher>// sec</span>
-    </a>
+{% if page.url contains '/blog' %}{% assign is_blog = true %}{% endif %}
 
-    <nav aria-label="Primary navigation">
-      <ul class="nav-links" id="primary-nav-links">
-        <li><a class="nav-link {% if page.page_id == 'portfolio' %}is-active{% endif %}" href="/">Index</a></li>
-        <li><a class="nav-link {% if is_blog and page.nav_active != 'writeups' and page.nav_active != 'cybersecurity_path' %}is-active{% endif %}" href="/blog/">Blog</a></li>
-        <li><a class="nav-link {% if page.nav_active == 'writeups' %}is-active{% endif %}" href="/blog/writeups/">Writeups</a></li>
-        <li><a class="nav-link {% if page.nav_active == 'cybersecurity_path' %}is-active{% endif %}" href="/blog/ultimate-cybersecurity-path/">Roadmap</a></li>
-      </ul>
+<header class="site-header{% unless is_blog %}{% if page.page_id == 'home' %} site-header--overlay{% endif %}{% endunless %}" id="site-header">
+  <div class="header-inner{% if page.page_id == 'home' %} header-inner--editorial{% elsif page.page_type == 'blog-post' or layout.page_type == 'blog-post' %} header-inner--wide{% endif %}">
+    <a href="/" class="site-brand">Abdulrazzak Swai</a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="/" class="nav-item{% if page.page_id == 'home' %} is-active{% endif %}">Index</a>
+      <a href="/blog/" class="nav-item{% if is_blog %} is-active{% endif %}">Blog</a>
     </nav>
 
-    <div class="nav-actions">
-      <button type="button" class="utility-pill desktop-utility" data-open-shell aria-label="Open interactive cyber shell (`)">
-        <span style="color:var(--accent); font-weight:600;">&gt;_</span>
-        <span>Shell</span>
+    <div class="header-tools">
+      <button type="button" class="tool-btn" id="theme-toggle" aria-label="Toggle light and dark theme" aria-pressed="true">
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </button>
 
-      <button type="button" class="utility-pill desktop-utility" id="cmdk-open-btn" aria-label="Open command search (Ctrl+K or Cmd+K)">
-        <i class="fas fa-search" aria-hidden="true"></i>
-        <span>Search</span>
-        <kbd class="cmdk-kbd">⌘K</kbd>
-      </button>
-
-      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false">
-        <i class="fas fa-sun" aria-hidden="true"></i>
-      </button>
-
-      <button type="button" class="icon-btn mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
-        <i class="fas fa-bars" aria-hidden="true"></i>
+      <button type="button" class="tool-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon-menu" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        <svg class="icon-close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
     </div>
   </div>
 </header>
 
-<div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" hidden></div>
-
-<div class="mobile-drawer" id="mobile-drawer" hidden>
-  <div class="mobile-drawer-tools">
-    <button type="button" class="btn btn-secondary btn-sm" data-open-cmdk>
-      <i class="fas fa-search" aria-hidden="true"></i> Search Site
-    </button>
-    <button type="button" class="btn btn-secondary btn-sm" data-open-shell>
-      <span style="color:var(--accent); font-weight:600;">&gt;_</span> Cyber Shell
-    </button>
+<div class="mobile-menu-backdrop" id="mobile-menu-backdrop" hidden></div>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+  <div class="mobile-menu-list">
+    <a href="/" class="mobile-menu-link{% if page.page_id == 'home' %} is-active{% endif %}">Index</a>
+    <a href="/blog/" class="mobile-menu-link{% if is_blog %} is-active{% endif %}">Blog <span class="mono muted">{{ site.documents.size }}</span></a>
   </div>
-
-  <div class="mobile-drawer-divider">Portfolio</div>
-  <ul class="mobile-drawer-grid">
-    <li><a class="mobile-drawer-link {% if page.page_id == 'portfolio' %}is-active{% endif %}" href="/#hero"><span>Briefing</span><span class="mono quiet">0x01</span></a></li>
-    <li><a class="mobile-drawer-link" href="/#writing"><span>Writing</span><span class="mono quiet">0x02</span></a></li>
-    <li><a class="mobile-drawer-link" href="/#projects"><span>Work</span><span class="mono quiet">0x03</span></a></li>
-    <li><a class="mobile-drawer-link" href="/#education"><span>Background</span><span class="mono quiet">0x04</span></a></li>
-    <li><a class="mobile-drawer-link" href="/#credentials"><span>Credentials</span><span class="mono quiet">0x05</span></a></li>
-    <li><a class="mobile-drawer-link" href="/#contact"><span>Connect</span><span class="mono quiet">0x06</span></a></li>
-  </ul>
-
-  <div class="mobile-drawer-divider">Knowledge Base</div>
-  <ul class="mobile-drawer-list">
-    <li><a class="mobile-drawer-link {% if page.nav_active == 'landing' %}is-active{% endif %}" href="/blog/"><span>Blog Overview</span><span class="mono quiet">{{ site.documents.size }}</span></a></li>
-    <li><a class="mobile-drawer-link {% if page.nav_active == 'writeups' %}is-active{% endif %}" href="/blog/writeups/"><span>Writeups</span><span class="mono quiet">{{ site.writeups.size }}</span></a></li>
-    <li><a class="mobile-drawer-link {% if page.nav_active == 'lab_notes' %}is-active{% endif %}" href="/blog/lab-notes/"><span>Lab Notes</span><span class="mono quiet">{{ site.lab_notes.size }}</span></a></li>
-    <li><a class="mobile-drawer-link {% if page.nav_active == 'exam_reviews' %}is-active{% endif %}" href="/blog/exam-reviews/"><span>Certification Reviews</span><span class="mono quiet">{{ site.exam_reviews.size }}</span></a></li>
-    <li><a class="mobile-drawer-link {% if page.nav_active == 'cybersecurity_path' %}is-active{% endif %}" href="/blog/ultimate-cybersecurity-path/"><span>Cybersecurity Path</span><span class="mono quiet">7 lvl</span></a></li>
-  </ul>
-</div>
+  <div class="mobile-menu-sub">
+    <a href="/#projects" class="mobile-sub-link">Projects &amp; Disclosures</a>
+    <a href="/#daily-sources" class="mobile-sub-link">Daily Sources</a>
+    <a href="/#credentials" class="mobile-sub-link">Credentials</a>
+    <a href="/blog/writeups/" class="mobile-sub-link">Writeups ({{ site.writeups.size }})</a>
+    <a href="/blog/exam-reviews/" class="mobile-sub-link">Certification Reviews ({{ site.exam_reviews.size }})</a>
+    <a href="/blog/ultimate-cybersecurity-path/" class="mobile-sub-link">Learning Path</a>
+  </div>
+</nav>

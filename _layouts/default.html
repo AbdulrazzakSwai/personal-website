@@ -1,30 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 {% include head.html %}
-<body data-page="{{ page.page_id | default: layout.page_id | default: 'site' }}">
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  <div class="scroll-progress" aria-hidden="true"></div>
+<body data-page="{{ page.page_id | default: layout.page_id | default: 'site' }}"{% if page.page_type or layout.page_type %} data-page-type="{{ page.page_type | default: layout.page_type }}"{% endif %}>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div class="sc-grain" aria-hidden="true"></div>
+  <div data-sc-progress aria-hidden="true"></div>
 
   {% include navbar.html %}
 
-  <main id="main-content">
+  <main id="main-content" class="site-main">
     {{ content }}
   </main>
 
   {% include footer.html %}
-  {% include command-palette.html %}
-  {% include shell-drawer.html %}
   {% include site-posts-data.html %}
 
-  <script src="/assets/js/core.js"></script>
-  {% if page.extra_js == 'portfolio' or layout.extra_js == 'portfolio' %}
-  <script src="/assets/js/portfolio.js"></script>
-  {% endif %}
-  {% if page.extra_js == 'blog' or layout.extra_js == 'blog' %}
-  <script src="/assets/js/blog.js"></script>
-  {% endif %}
-  {% if page.extra_js == 'roadmap' or layout.extra_js == 'roadmap' %}
-  <script src="/assets/js/roadmap.js"></script>
-  {% endif %}
+  <script src="/assets/js/scrollcraft.js"></script>
+  <script src="/assets/js/site.js"></script>
 </body>
 </html>

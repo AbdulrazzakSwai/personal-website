@@ -16,9 +16,6 @@ collections:
   exam_reviews:
     output: true
     permalink: /blog/exam-reviews/:slug/
-  lab_notes:
-    output: true
-    permalink: /blog/lab-notes/:slug/
 
 defaults:
   - scope:
@@ -41,16 +38,6 @@ defaults:
       section_label: Certification Reviews
       section_icon: fas fa-certificate
       section_description: Certification and assessment writeups.
-  - scope:
-      path: ""
-      type: lab_notes
-    values:
-      layout: blog-post
-      nav_active: lab_notes
-      blog_section: lab-notes
-      section_label: Lab Notes
-      section_icon: fas fa-flask
-      section_description: Dated experiments, failures, and tooling notes from working with AI agents and security labs.
 
 exclude:
   - GemFile

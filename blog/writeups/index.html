@@ -5,60 +5,27 @@ nav_active: writeups
 description: "Platform-specific cybersecurity writeups across Hack The Box and CyberDefenders."
 ---
 
-<section class="blog-hero-section">
-  <div class="container">
-    <div class="blog-hero-grid">
-      <div>
-        <div class="chapter-kicker"><span data-cipher>// ARCHIVE · WRITEUPS</span></div>
-        <h1 class="blog-hero-title">Hands-On Lab Walkthroughs &amp; CTF Writeups</h1>
-        <p class="blog-hero-desc">Step-by-step technical walkthroughs covering Active Directory exploitation, web vulnerabilities, Linux/Windows privilege escalation, and blue-team incident analysis.</p>
-      </div>
+<header class="page-head">
+  <h1 class="page-title">Writeups</h1>
+  <p class="page-lead">
+    Technical walkthroughs covering Active Directory exploitation, web vulnerabilities, privilege escalation, and blue-team incident analysis.
+  </p>
+</header>
 
-      <div id="blog-spotlight"></div>
-    </div>
+<section data-blog-list="writeups">
+  <div class="controls-bar">
+    <input type="search" id="writeups-search" class="input-field" placeholder="Search writeups by title, platform, or tag..." aria-label="Search writeups" />
+    <button type="button" id="writeups-filters-toggle" class="btn btn-secondary" aria-expanded="false" aria-controls="writeups-filters-drawer">Filters</button>
+    <button type="button" id="writeups-reset" class="btn btn-secondary">Reset</button>
   </div>
-</section>
 
-<section class="blog-band" data-blog-page="writeups">
-  <div class="container">
-    <div class="filter-console">
-      <input type="search" id="writeups-search" class="input-control filter-console-search" placeholder="Search writeups by title, technique, or tag..." aria-label="Search writeups" />
-      <button type="button" id="writeups-filters-toggle" class="btn btn-secondary btn-sm" aria-expanded="false" aria-controls="writeups-filters-drawer">
-        <i class="fas fa-sliders-h" aria-hidden="true"></i> Filters
-      </button>
-      <div class="view-toggle" aria-label="Writeups view mode">
-        <button type="button" class="view-toggle-btn is-active" id="writeups-view-ledger">
-          <i class="fas fa-list" aria-hidden="true"></i> Ledger
-        </button>
-        <button type="button" class="view-toggle-btn" id="writeups-view-cards">
-          <i class="fas fa-th-large" aria-hidden="true"></i> Cards
-        </button>
-      </div>
-      <button type="button" id="writeups-reset" class="btn btn-ghost btn-sm">Reset</button>
-    </div>
-
-    <div class="filter-drawer" id="writeups-filters-drawer" hidden>
-      <select id="writeups-platform" class="select-control" aria-label="Filter by platform">
-        <option value="all">All Platforms</option>
-      </select>
-      <select id="writeups-type" class="select-control" aria-label="Filter by lab type">
-        <option value="all">All Types</option>
-      </select>
-      <select id="writeups-os" class="select-control" aria-label="Filter by operating system">
-        <option value="all">All OS</option>
-      </select>
-      <select id="writeups-difficulty" class="select-control" aria-label="Filter by difficulty">
-        <option value="all">All Difficulties</option>
-      </select>
-      <select id="writeups-tag" class="select-control" aria-label="Filter by topic tag">
-        <option value="all">All Tags</option>
-      </select>
-    </div>
-
-    <div class="filter-meta-row">
-      <span id="writeups-count"></span>
-    </div>
-
-    <div id="writeups-content"></div>
+  <div class="filter-drawer" id="writeups-filters-drawer" hidden>
+    <select id="writeups-platform" class="select-field" aria-label="Filter by platform"><option value="all">All Platforms</option></select>
+    <select id="writeups-os" class="select-field" aria-label="Filter by OS"><option value="all">All OS</option></select>
+    <select id="writeups-difficulty" class="select-field" aria-label="Filter by difficulty"><option value="all">All Difficulties</option></select>
+    <select id="writeups-tag" class="select-field" aria-label="Filter by tag"><option value="all">All Tags</option></select>
   </div>
+
+  <div class="count-line" id="writeups-count"></div>
+  <div class="row-list" id="writeups-list"></div>
 </section>

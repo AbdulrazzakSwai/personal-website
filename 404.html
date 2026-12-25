@@ -1,33 +1,26 @@
 ---
 layout: default
-title: "404 — Route Not Found"
+title: "404 | Page Not Found"
 page_id: not_found
-extra_css: portfolio
 description: "The requested page could not be located."
 ---
 
-<section class="not-found-shell">
-  <div class="container" style="display:flex; justify-content:center;">
-    <div class="specimen-frame not-found-card">
-      <div class="chapter-kicker" style="margin-bottom:0;">
-        <span data-cipher>HTTP 404 // UNRESOLVED ROUTE</span>
-      </div>
-      <div class="not-found-code cyber-glitch" data-text="404">404</div>
-      <div class="mono quiet" style="font-size:0.78rem;">TRACE: GET <span id="not-found-path">/unknown</span> -&gt; 0x404_NOT_FOUND</div>
-      <h1 class="serif" style="font-size:1.55rem; font-weight:500;">The requested endpoint does not exist or has moved.</h1>
-      <script>
-        (function () {
-          var el = document.getElementById('not-found-path');
-          if (el) el.textContent = window.location.pathname || '/unknown';
-        })();
-      </script>
-      <p class="muted">Use the command palette (<span class="mono">⌘K</span>) or launch the interactive shell (<span class="mono">&gt;_</span>) to jump directly to any publication or section.</p>
-      <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:0.5rem;">
-        <a href="/" class="btn btn-primary">Return to Index →</a>
-        <a href="/blog/" class="btn btn-secondary">Open Blog</a>
-        <button type="button" class="btn btn-secondary" data-open-cmdk>Search (⌘K)</button>
-        <button type="button" class="btn btn-ghost" data-open-shell>&gt;_ Shell</button>
-      </div>
+<div class="page-wrap">
+  <header class="page-head">
+    <p class="mono muted" style="font-size:0.8rem; margin-bottom:0.5rem;">404</p>
+    <h1 class="page-title">Page not found.</h1>
+    <p class="page-lead">
+      The requested route (<span class="mono" id="not-found-path">/unknown</span>) does not exist or moved.
+    </p>
+    <script>
+      (function () {
+        var el = document.getElementById('not-found-path');
+        if (el) el.textContent = window.location.pathname || '/unknown';
+      })();
+    </script>
+    <div class="inline-links">
+      <a href="/" class="inline-link">Back to Home →</a>
+      <a href="/blog/" class="inline-link inline-link--muted">Blog</a>
     </div>
-  </div>
-</section>
+  </header>
+</div>

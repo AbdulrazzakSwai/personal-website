@@ -13,5 +13,3 @@ gem "webrick", "~> 1.8"
 gem "base64"
 gem "bigdecimal"
 gem "csv"
-
-gem "wdm", ">= 0.1.0", :platforms => :windows
