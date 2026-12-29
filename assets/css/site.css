@@ -800,6 +800,11 @@ body[data-page="home"] .footer-inner {
   max-width: 600px;
 }
 
+/* Above-the-fold hero cues start at p = 0 (rIn = 0): keep visible on first paint */
+.hero-copy [data-sc-cue] {
+  opacity: 1;
+}
+
 .hero-title {
   font-family: var(--font-display);
   font-optical-sizing: auto;

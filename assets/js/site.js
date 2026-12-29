@@ -467,9 +467,10 @@
     const courseListEl = document.getElementById('courses-list');
     if (!eduEl && !hlEl && !certListEl && !courseListEl) return;
 
+    const jobs = [];
+
     if (eduEl) {
-      try {
-        const edu = await fetchJson('/assets/json/education.json');
+      jobs.push(fetchJson('/assets/json/education.json').then(edu => {
         const d = edu && edu.degree;
         if (d) {
           eduEl.innerHTML = `
@@ -496,12 +497,11 @@
             });
           });
         }
-      } catch (_) {}
+      }).catch(() => {}));
     }
 
     if (hlEl) {
-      try {
-        const list = await fetchJson('/assets/json/highlights.json');
+      jobs.push(fetchJson('/assets/json/highlights.json').then(list => {
         if (Array.isArray(list)) {
           hlEl.innerHTML = list.map(h => `
             <div class="highlight-row">
@@ -510,7 +510,7 @@
             </div>
           `).join('');
         }
-      } catch (_) {}
+      }).catch(() => {}));
     }
 
     const tabCerts = document.getElementById('tab-certs');
@@ -533,8 +533,7 @@
     tabCourses?.addEventListener('click', () => switchTab('courses'));
 
     if (certListEl) {
-      try {
-        const certs = await fetchJson('/assets/json/certifications.json');
+      jobs.push(fetchJson('/assets/json/certifications.json').then(certs => {
         const countBadge = document.getElementById('certs-tab-count');
         const searchEl = document.getElementById('cert-search');
         const statusEl = document.getElementById('cert-status');
@@ -613,12 +612,11 @@
           scInstance?.layout?.();
         });
         renderCerts();
-      } catch (_) {}
+      }).catch(() => {}));
     }
 
     if (courseListEl) {
-      try {
-        const courses = await fetchJson('/assets/json/courses.json');
+      jobs.push(fetchJson('/assets/json/courses.json').then(courses => {
         const countBadge = document.getElementById('courses-tab-count');
         const searchEl = document.getElementById('course-search');
         const domainEl = document.getElementById('course-domain');
@@ -709,8 +707,10 @@
           scInstance?.layout?.();
         });
         renderCourses();
-      } catch (_) {}
+      }).catch(() => {}));
     }
+
+    await Promise.all(jobs);
   }
 
   function initRadarPage() {
@@ -1119,58 +1119,57 @@
   }
 
   /* ------------------------------------------------------------------------
-     Eager Image Preloader (Editorial Plates + Degree & Course Certificates)
+     Idle Image Preloader (alternate theme hero only, after initial load)
      ------------------------------------------------------------------------ */
   const preloadedImages = [];
-  function preloadSiteImages() {
-    const isNarrow = window.innerWidth < 960;
-    const urls = [
-      isNarrow ? '/assets/images/editorial/hero-bg-mobile.webp' : '/assets/images/editorial/hero-bg.webp',
-      isNarrow ? '/assets/images/editorial/hero-bg-light-mobile.webp' : '/assets/images/editorial/hero-bg-light.webp',
-      '/assets/images/editorial/practice-macro.jpg',
-      '/assets/images/editorial/practice-macro-light.jpg',
-      '/assets/images/editorial/projects-plate.jpg',
-      '/assets/images/editorial/projects-plate-light.jpg',
-      '/assets/images/editorial/finale-bg.jpg',
-      '/assets/images/editorial/finale-bg-light.jpg',
-      '/assets/images/education/Bach-Degree-Certificate-preview.jpg',
-      '/assets/images/courses-certificates/TCM-Security_Help-Desk.png',
-      '/assets/images/courses-certificates/TCM-Security_PEH.png',
-      '/assets/images/courses-certificates/TCM-Security_Programming-100.png',
-      '/assets/images/courses-certificates/TCM-Security_SOC-101.png',
-      '/assets/images/courses-certificates/TCM-Security_Soft-Skills.png',
-      '/assets/images/exam-reviews/hack-the-box-cpts/cpts-certification.png',
-      '/assets/images/exam-reviews/tcm-security-psaa/psaa-certification.png'
-    ];
-    urls.forEach(url => {
+  function scheduleIdlePreloads() {
+    if (document.body.getAttribute('data-page') !== 'home') return;
+    const run = () => {
+      const isNarrow = window.innerWidth < 960;
+      const theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const altHero = theme === 'light'
+        ? (isNarrow ? '/assets/images/editorial/hero-bg-mobile.webp' : '/assets/images/editorial/hero-bg.webp')
+        : (isNarrow ? '/assets/images/editorial/hero-bg-light-mobile.webp' : '/assets/images/editorial/hero-bg-light.webp');
       const img = new Image();
       img.decoding = 'async';
-      img.src = url;
+      img.src = altHero;
       preloadedImages.push(img);
-    });
+    };
+    const trigger = () => {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(run, { timeout: 2500 });
+      } else {
+        setTimeout(run, 1200);
+      }
+    };
+    if (document.readyState === 'complete') trigger();
+    else window.addEventListener('load', trigger, { once: true });
   }
 
   /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
-  async function init() {
+  function init() {
     initTheme();
     initHeaderScroll();
     initMobileMenu();
     initLightbox();
     initLastUpdated();
-    preloadSiteImages();
-    await Promise.all([
-      initHomePage(),
-      initCredentialsPage()
-    ]);
     initRadarPage();
     initBlogPages();
     initArticlePage();
     initRoadmapPage();
+    const hydration = Promise.all([
+      initHomePage(),
+      initCredentialsPage()
+    ]);
     initScrollCraft();
     initSightline();
     initSoftMagnet();
+    hydration.then(() => {
+      scInstance?.layout?.();
+    });
+    scheduleIdlePreloads();
   }
 
   if (document.readyState === 'loading') {
